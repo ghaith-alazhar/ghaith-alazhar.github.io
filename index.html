@@ -407,6 +407,63 @@
         border-radius:999px;padding:5px 13px;font-weight:700;
       }
 
+      /* ===== البوت الحي المتحرك ===== */
+      .livebot-wrap{
+        margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;
+        padding:16px 18px 12px;box-shadow:var(--shadow);
+      }
+      .livebot-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+      .livebot-head b{font-size:1.05rem;color:var(--emerald-deep)}
+      @media (prefers-color-scheme: dark){.livebot-head b{color:var(--gold-soft)}}
+      .livebot-head .mini-btn{margin-inline-start:auto}
+      .livebot-stage{
+        position:relative;height:196px;border-radius:16px;overflow:hidden;direction:ltr;
+        background:linear-gradient(180deg,#F7F3EA 0%,#EFE7D2 78%,#E4D6AE 100%);
+        border:1.5px solid var(--gold);
+      }
+      .livebot-ground{
+        position:absolute;left:0;right:0;bottom:0;height:16px;
+        background:repeating-linear-gradient(90deg,#12876A 0 26px,#0E6B52 26px 52px);opacity:.85;
+      }
+      .livebot{
+        position:absolute;bottom:14px;left:12px;width:96px;cursor:pointer;z-index:3;
+        -webkit-tap-highlight-color:transparent;
+      }
+      .livebot:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radius:14px}
+      .lb-inner{animation:lbBob .38s ease-in-out infinite alternate;transform-origin:50% 100%}
+      .lb-inner.hop{animation:lbJump .55s ease}
+      .lb-inner.party{animation:lbParty .85s ease}
+      .lb-foot-l{animation:lbStep .38s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+      .lb-foot-r{animation:lbStep .38s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:center}
+      .lb-eye{animation:lbBlink 4.2s infinite;transform-box:fill-box;transform-origin:center}
+      @keyframes lbBob{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-3.5px) rotate(1.2deg)}}
+      @keyframes lbJump{0%{transform:translateY(0)}35%{transform:translateY(-26px) rotate(-3deg)}70%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+      @keyframes lbParty{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-40px) rotate(-7deg)}55%{transform:translateY(0) rotate(5deg)}75%{transform:translateY(-22px) rotate(-4deg)}100%{transform:translateY(0) rotate(0)}}
+      @keyframes lbStep{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+      @keyframes lbBlink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
+      .livebot-bubble{
+        position:absolute;bottom:128px;left:60px;transform:translateX(-50%);z-index:4;
+        background:#FFF;border:1.5px solid var(--gold);color:#22301F;border-radius:14px;
+        padding:5px 13px;font-size:.9rem;font-weight:800;white-space:nowrap;
+        box-shadow:0 4px 14px rgba(8,63,49,.16);opacity:0;transition:opacity .3s;
+        pointer-events:none;max-width:82%;
+      }
+      .livebot-bubble.show{opacity:1}
+      .livebot-bubble::after{
+        content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%) rotate(45deg);
+        width:11px;height:11px;background:#FFF;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);
+      }
+      .livebot-stage.lb-paused .lb-inner,.livebot-stage.lb-paused .lb-foot-l,
+      .livebot-stage.lb-paused .lb-foot-r,.livebot-stage.lb-paused .lb-eye{animation-play-state:paused}
+      @media (max-width:640px){
+        .livebot-stage{height:178px}
+        .livebot{width:82px}
+        .livebot-bubble{bottom:114px;font-size:.84rem}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .lb-inner,.lb-foot-l,.lb-foot-r,.lb-eye{animation:none !important}
+      }
+
       /* ===== دخول المالك ولوحة التحكم ===== */
       .owner-wrap{max-width:520px;margin:10px auto 0}
       .owner-card{
@@ -1420,6 +1477,42 @@
             </div>
           </div>
         </div>
+
+        <div class="livebot-wrap">
+          <div class="livebot-head">
+            <b>بوتك الحي — حرّ، يتمشّى ويتنطّط ويشجّعك وقت المذاكرة</b>
+            <button type="button" class="mini-btn" id="livebot-toggle" aria-pressed="true" onclick="toggleLiveBot()">إيقاف الحركة</button>
+          </div>
+          <div class="livebot-stage" id="livebot-stage">
+            <div class="livebot-bubble" id="livebot-bubble" aria-live="polite">يلا نذاكر!</div>
+            <div class="livebot" id="livebot" role="button" tabindex="0" aria-label="بوت غيث الحي — اضغط عليه لينطّ ويشجّعك" onclick="liveBotTap()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();liveBotTap();}">
+              <div class="lb-inner" id="livebot-inner">
+                <svg viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="روبوت غيث">
+                  <line x1="60" y1="18" x2="60" y2="7" stroke="#C9A227" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="60" cy="6" r="4.6" fill="#C9A227"/>
+                  <rect x="13" y="42" width="8" height="18" rx="4" fill="#C9A227"/>
+                  <rect x="99" y="42" width="8" height="18" rx="4" fill="#C9A227"/>
+                  <rect x="21" y="18" width="78" height="60" rx="17" fill="#12876A" stroke="#C9A227" stroke-width="2.5"/>
+                  <rect x="30" y="28" width="60" height="40" rx="12" fill="#F7F3EA"/>
+                  <circle class="lb-eye" cx="49" cy="46" r="4.6" fill="#083F31"/>
+                  <circle class="lb-eye" cx="71" cy="46" r="4.6" fill="#083F31"/>
+                  <circle cx="40" cy="56" r="3.4" fill="#E7B7A0" opacity=".8"/>
+                  <circle cx="80" cy="56" r="3.4" fill="#E7B7A0" opacity=".8"/>
+                  <path d="M51 57q9 7 18 0" stroke="#083F31" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                  <path d="M33 88q-13 5-15 18" stroke="#C9A227" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <path d="M87 88q13 5 15 18" stroke="#C9A227" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <rect x="33" y="80" width="54" height="34" rx="11" fill="#0A5C46"/>
+                  <rect x="33" y="94" width="54" height="4" fill="#C9A227" opacity=".85"/>
+                  <circle cx="60" cy="89" r="4.2" fill="#C9A227"/>
+                  <ellipse class="lb-foot-l" cx="48" cy="121" rx="10" ry="5.4" fill="#C9A227"/>
+                  <ellipse class="lb-foot-r" cx="72" cy="121" rx="10" ry="5.4" fill="#C9A227"/>
+                </svg>
+              </div>
+            </div>
+            <div class="livebot-ground"></div>
+          </div>
+          <p class="form-note" style="margin-top:8px">اضغط على البوت لينطّ ويشجّعك — وهو يحتفل معك كلما أجبت إجابة صحيحة في المحادثة، ويشجّعك إن تعثّرت. ولو تفضّل الهدوء اضغط «إيقاف الحركة».</p>
+        </div>
       </section>
 
       <!-- ============ الشاشة ٦: دخول المالك ولوحة التحكم ============ -->
@@ -1863,11 +1956,11 @@
         inp.value = '';
         addMsg(v, 'me');
         var reply = botReply(v);
-        setTimeout(function(){ addMsg(reply, 'bot'); }, 450);
+        setTimeout(function(){ addMsg(reply, 'bot'); liveBotReact(v); }, 450);
       }
       function quickAsk(q){
         addMsg(q, 'me');
-        setTimeout(function(){ addMsg(botReply(q), 'bot'); }, 450);
+        setTimeout(function(){ addMsg(botReply(q), 'bot'); liveBotReact(q); }, 450);
       }
       function voiceAsk(btn){
         btn.classList.add('listening');
@@ -1890,6 +1983,117 @@
         document.querySelector('.chat-box').scrollIntoView({behavior:'smooth', block:'center'});
       }
       renderAvatars();
+
+      /* ===== البوت الحي المتحرك ===== */
+      var LB_PHRASES = ['يلا نذاكر!', 'ركّز، قربت تخلص', 'برافو عليك', 'خطوة خطوة توصَل', 'أحسنت، كمّل كده', 'أنا معك، اسألني أي وقت', 'المذاكرة متعة لما نفهم'];
+      var LB_HAPPY = ['برافووو! إجابة صحيحة', 'الله ينوّر عليك!', 'ممتاز! دي في الجيب', 'أحسنت أحسنت!'];
+      var LB_CHEER = ['ولا يهمّك، جرّب تاني', 'غلطة واحدة ما توقّفناش', 'راجع الدرس وارجع أقوى', 'قريب منها! كمّل'];
+      var lb = {x:12, dir:1, speed:46, on:true, raf:null, last:0, phraseIdx:0, hopInt:null, phraseInt:null, bubbleTO:null};
+      function lbStage(){ return document.getElementById('livebot-stage'); }
+      function lbBot(){ return document.getElementById('livebot'); }
+      function lbBubble(){ return document.getElementById('livebot-bubble'); }
+      function lbInner(){ return document.getElementById('livebot-inner'); }
+      function liveBotSay(text, hold){
+        var b = lbBubble(); if(!b) return;
+        b.textContent = text;
+        b.classList.add('show');
+        if(lb.bubbleTO) clearTimeout(lb.bubbleTO);
+        lb.bubbleTO = setTimeout(function(){ b.classList.remove('show'); }, hold || 2600);
+      }
+      function lbAnim(cls, ms){
+        var inner = lbInner(); if(!inner) return;
+        inner.classList.remove('hop','party');
+        void inner.offsetWidth;
+        inner.classList.add(cls);
+        setTimeout(function(){ inner.classList.remove(cls); }, ms);
+      }
+      function liveBotHop(){ lbAnim('hop', 580); }
+      function liveBotTap(){
+        if(!lb.on) return;
+        liveBotHop();
+        liveBotSay(LB_PHRASES[Math.floor(Math.random() * LB_PHRASES.length)]);
+      }
+      function liveBotReact(userText){
+        if(!lb.on || !lbBot()) return;
+        var t = (userText || '').replace(/\s+/g,' ');
+        var seg = (t.indexOf('واجب') > -1) + (t.indexOf('مستحيل') > -1) + (t.indexOf('جائز') > -1);
+        if(seg >= 2 || t.indexOf('ذات الله') > -1){
+          lbAnim('party', 880);
+          liveBotSay(LB_HAPPY[Math.floor(Math.random() * LB_HAPPY.length)], 3200);
+        } else if(t.indexOf('لا أعرف') > -1 || t.indexOf('مش عارف') > -1 || t.indexOf('صعب') > -1 || t.indexOf('لا اعرف') > -1){
+          liveBotHop();
+          liveBotSay(LB_CHEER[Math.floor(Math.random() * LB_CHEER.length)], 3200);
+        } else if(Math.random() < 0.35){
+          liveBotHop();
+        }
+      }
+      function lbStep(ts){
+        if(!lb.on) return;
+        var stage = lbStage(), bot = lbBot();
+        if(stage && bot){
+          var w = stage.clientWidth, bw = bot.offsetWidth;
+          if(w > 0 && bw > 0){
+            if(!lb.last) lb.last = ts;
+            var dt = Math.min((ts - lb.last) / 1000, 0.05);
+            lb.x += lb.dir * lb.speed * dt;
+            var max = w - bw - 6;
+            if(lb.x >= max){ lb.x = max; lb.dir = -1; }
+            if(lb.x <= 6){ lb.x = 6; lb.dir = 1; }
+            bot.style.left = lb.x + 'px';
+            bot.style.transform = 'scaleX(' + (lb.dir > 0 ? -1 : 1) + ')';
+            var bub = lbBubble();
+            if(bub){
+              var cx = lb.x + bw / 2;
+              cx = Math.max(64, Math.min(cx, w - 64));
+              bub.style.left = cx + 'px';
+            }
+          }
+        }
+        lb.last = ts;
+        lb.raf = requestAnimationFrame(lbStep);
+      }
+      function lbStartTimers(){
+        lbStopTimers();
+        lb.hopInt = setInterval(function(){ if(lb.on && lbStage() && lbStage().clientWidth > 0 && Math.random() < 0.8) liveBotHop(); }, 4600);
+        lb.phraseInt = setInterval(function(){
+          if(lb.on && lbStage() && lbStage().clientWidth > 0){
+            lb.phraseIdx = (lb.phraseIdx + 1) % LB_PHRASES.length;
+            liveBotSay(LB_PHRASES[lb.phraseIdx]);
+          }
+        }, 8000);
+      }
+      function lbStopTimers(){
+        if(lb.hopInt) clearInterval(lb.hopInt);
+        if(lb.phraseInt) clearInterval(lb.phraseInt);
+        lb.hopInt = lb.phraseInt = null;
+      }
+      function toggleLiveBot(){
+        lb.on = !lb.on;
+        var btn = document.getElementById('livebot-toggle');
+        var stage = lbStage();
+        if(btn){
+          btn.textContent = lb.on ? 'إيقاف الحركة' : 'تشغيل الحركة';
+          btn.setAttribute('aria-pressed', lb.on ? 'true' : 'false');
+        }
+        if(stage) stage.classList.toggle('lb-paused', !lb.on);
+        if(lb.on){
+          lb.last = 0;
+          lb.raf = requestAnimationFrame(lbStep);
+          lbStartTimers();
+          liveBotSay('رجعنا! يلا نكمّل مذاكرة');
+        } else {
+          if(lb.raf) cancelAnimationFrame(lb.raf);
+          lb.raf = null;
+          lbStopTimers();
+          var b = lbBubble(); if(b) b.classList.remove('show');
+        }
+      }
+      (function initLiveBot(){
+        if(!lbBot()) return;
+        lb.raf = requestAnimationFrame(lbStep);
+        lbStartTimers();
+        setTimeout(function(){ liveBotSay('أهلًا! أنا بوتك الحي، أمشي معك وقت المذاكرة', 3400); }, 900);
+      })();
 
       /* ===== دخول المالك ولوحة التحكم ===== */
       function ownerLogin(e){
