@@ -407,61 +407,92 @@
         border-radius:999px;padding:5px 13px;font-weight:700;
       }
 
-      /* ===== البوت الحي المتحرك ===== */
-      .livebot-wrap{
-        margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;
-        padding:16px 18px 12px;box-shadow:var(--shadow);
+      /* ===== بوت غيث الحي — ماسكوت حديث يتجول خلف كامل الصفحة ===== */
+      main.wrap,footer{position:relative;z-index:2}
+      .livebot-note{
+        margin-top:18px;background:var(--card);border:1.5px dashed var(--gold);border-radius:20px;
+        padding:16px 18px;box-shadow:var(--shadow);
       }
-      .livebot-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-      .livebot-head b{font-size:1.05rem;color:var(--emerald-deep)}
-      @media (prefers-color-scheme: dark){.livebot-head b{color:var(--gold-soft)}}
-      .livebot-head .mini-btn{margin-inline-start:auto}
-      .livebot-stage{
-        position:relative;height:196px;border-radius:16px;overflow:hidden;direction:ltr;
-        background:linear-gradient(180deg,#F7F3EA 0%,#EFE7D2 78%,#E4D6AE 100%);
-        border:1.5px solid var(--gold);
+      .livebot-note b{color:var(--emerald-deep);font-size:1.05rem}
+      @media (prefers-color-scheme: dark){.livebot-note b{color:var(--gold-soft)}}
+      #fw-layer{position:fixed;inset:0;z-index:1;pointer-events:none}
+      #fw-mover{position:absolute;bottom:0;left:0;width:104px;direction:ltr;will-change:transform}
+      #fw-flip{transform-origin:50% 100%}
+      #fwbot{
+        width:104px;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;
+        filter:drop-shadow(0 5px 9px rgba(8,63,49,.22));
       }
-      .livebot-ground{
-        position:absolute;left:0;right:0;bottom:0;height:16px;
-        background:repeating-linear-gradient(90deg,#12876A 0 26px,#0E6B52 26px 52px);opacity:.85;
+      #fwbot svg{display:block;width:100%;height:auto}
+      #fwbot:focus-visible{outline:2px solid var(--emerald);outline-offset:2px;border-radius:18px}
+      #fw-bubble{
+        position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%) translateY(4px);
+        background:#FFF;border:1.5px solid var(--gold);color:#22301F;border-radius:13px;
+        padding:4px 12px;font-size:.88rem;font-weight:800;white-space:nowrap;
+        box-shadow:0 4px 14px rgba(8,63,49,.18);opacity:0;transition:opacity .25s,transform .25s;
+        pointer-events:none;max-width:230px;overflow:hidden;text-overflow:ellipsis;
       }
-      .livebot{
-        position:absolute;bottom:14px;left:12px;width:96px;cursor:pointer;z-index:3;
-        -webkit-tap-highlight-color:transparent;
-      }
-      .livebot:focus-visible{outline:2px solid var(--emerald);outline-offset:3px;border-radius:14px}
-      .lb-inner{animation:lbBob .38s ease-in-out infinite alternate;transform-origin:50% 100%}
-      .lb-inner.hop{animation:lbJump .55s ease}
-      .lb-inner.party{animation:lbParty .85s ease}
-      .lb-foot-l{animation:lbStep .38s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-      .lb-foot-r{animation:lbStep .38s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:center}
-      .lb-eye{animation:lbBlink 4.2s infinite;transform-box:fill-box;transform-origin:center}
-      @keyframes lbBob{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-3.5px) rotate(1.2deg)}}
-      @keyframes lbJump{0%{transform:translateY(0)}35%{transform:translateY(-26px) rotate(-3deg)}70%{transform:translateY(-8px)}100%{transform:translateY(0)}}
-      @keyframes lbParty{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-40px) rotate(-7deg)}55%{transform:translateY(0) rotate(5deg)}75%{transform:translateY(-22px) rotate(-4deg)}100%{transform:translateY(0) rotate(0)}}
-      @keyframes lbStep{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-      @keyframes lbBlink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
-      .livebot-bubble{
-        position:absolute;bottom:128px;left:60px;transform:translateX(-50%);z-index:4;
-        background:#FFF;border:1.5px solid var(--gold);color:#22301F;border-radius:14px;
-        padding:5px 13px;font-size:.9rem;font-weight:800;white-space:nowrap;
-        box-shadow:0 4px 14px rgba(8,63,49,.16);opacity:0;transition:opacity .3s;
-        pointer-events:none;max-width:82%;
-      }
-      .livebot-bubble.show{opacity:1}
-      .livebot-bubble::after{
+      #fw-bubble.show{opacity:1;transform:translateX(-50%) translateY(0)}
+      #fw-bubble::after{
         content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%) rotate(45deg);
         width:11px;height:11px;background:#FFF;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);
       }
-      .livebot-stage.lb-paused .lb-inner,.livebot-stage.lb-paused .lb-foot-l,
-      .livebot-stage.lb-paused .lb-foot-r,.livebot-stage.lb-paused .lb-eye{animation-play-state:paused}
+      /* تعبيرات الوجه والحالة */
+      .fw-f{display:none}
+      #fwbot[data-mood="normal"] .fw-f-normal{display:block}
+      #fwbot[data-mood="happy"] .fw-f-happy{display:block}
+      #fwbot[data-mood="wave"] .fw-f-happy{display:block}
+      #fwbot[data-mood="celebrate"] .fw-f-celebrate{display:block}
+      #fwbot[data-mood="cheer"] .fw-f-cheer{display:block}
+      #fwbot[data-mood="think"] .fw-f-think{display:block}
+      #fwbot[data-mood="sleepy"] .fw-f-sleepy{display:block}
+      .fw-only{display:none}
+      #fwbot[data-mood="think"] .fw-only-think{display:block}
+      #fwbot[data-mood="sleepy"] .fw-only-sleepy{display:block}
+      #fwbot[data-mood="celebrate"] .fw-only-celebrate{display:block}
+      /* الحركات */
+      .fw-bob{animation:fwBob 1.7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+      @keyframes fwBob{from{transform:translateY(0)}to{transform:translateY(-1.8px)}}
+      #fwbot.fw-walking .fw-bob{animation-duration:.34s}
+      .fw-foot-l,.fw-foot-r{transform-box:fill-box;transform-origin:center}
+      #fwbot.fw-walking .fw-foot-l{animation:fwStep .34s ease-in-out infinite alternate}
+      #fwbot.fw-walking .fw-foot-r{animation:fwStep .34s ease-in-out infinite alternate-reverse}
+      @keyframes fwStep{from{transform:translateY(0)}to{transform:translateY(-3.2px)}}
+      #fw-jump.fw-hop{animation:fwHop .55s ease}
+      @keyframes fwHop{0%{transform:translateY(0)}35%{transform:translateY(-24px)}70%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+      #fw-jump.fw-party{animation:fwParty .9s ease}
+      @keyframes fwParty{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-34px) rotate(-6deg)}55%{transform:translateY(0) rotate(5deg)}78%{transform:translateY(-18px) rotate(-3deg)}100%{transform:translateY(0) rotate(0)}}
+      #fwbot[data-mood="wave"] .fw-arm-r{animation:fwWave .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 0}
+      #fwbot[data-mood="celebrate"] .fw-arm-r{animation:fwWave .3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 0}
+      @keyframes fwWave{from{transform:rotate(8deg)}to{transform:rotate(-42deg)}}
+      #fwbot[data-mood="sleepy"] .fw-bob{animation:fwSway 2.6s ease-in-out infinite alternate}
+      @keyframes fwSway{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+      .fw-zzz path{opacity:0;animation:fwZ 2.8s ease-in-out infinite}
+      .fw-zzz .fw-z2{animation-delay:1.3s}
+      @keyframes fwZ{0%{opacity:0;transform:translateY(3px)}35%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
+      /* أزرار التحكم العائمة */
+      #fw-toggle{
+        position:fixed;bottom:14px;inset-inline-end:14px;z-index:65;
+        background:var(--emerald);color:#FFF;border:1.5px solid var(--gold);border-radius:999px;
+        padding:7px 16px;font-weight:800;font-size:.88rem;font-family:inherit;min-height:2.4rem;
+        box-shadow:0 6px 18px rgba(8,63,49,.3);cursor:pointer;
+      }
+      #fw-toggle:hover{background:var(--emerald-deep)}
+      #fw-summon{
+        position:fixed;bottom:64px;inset-inline-end:16px;z-index:65;width:56px;height:56px;border-radius:50%;
+        background:radial-gradient(circle at 50% 30%,#17795F,#083F31);border:2px solid var(--gold);
+        box-shadow:0 8px 20px rgba(8,63,49,.35);display:grid;place-items:center;padding:0;cursor:pointer;
+        animation:fwSummonPulse 2.2s ease-in-out infinite;min-height:0;
+      }
+      @keyframes fwSummonPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+      .fw-hidden{display:none !important}
       @media (max-width:640px){
-        .livebot-stage{height:178px}
-        .livebot{width:82px}
-        .livebot-bubble{bottom:114px;font-size:.84rem}
+        #fw-mover{width:88px}
+        #fwbot{width:88px}
+        #fw-bubble{font-size:.8rem}
       }
       @media (prefers-reduced-motion: reduce){
-        .lb-inner,.lb-foot-l,.lb-foot-r,.lb-eye{animation:none !important}
+        .fw-bob,.fw-foot-l,.fw-foot-r,.fw-arm-r,.fw-zzz path,#fw-summon{animation:none !important}
+        #fw-jump.fw-hop,#fw-jump.fw-party{animation:none !important}
       }
 
       /* ===== دخول المالك ولوحة التحكم ===== */
@@ -1478,40 +1509,9 @@
           </div>
         </div>
 
-        <div class="livebot-wrap">
-          <div class="livebot-head">
-            <b>بوتك الحي — حرّ، يتمشّى ويتنطّط ويشجّعك وقت المذاكرة</b>
-            <button type="button" class="mini-btn" id="livebot-toggle" aria-pressed="true" onclick="toggleLiveBot()">إيقاف الحركة</button>
-          </div>
-          <div class="livebot-stage" id="livebot-stage">
-            <div class="livebot-bubble" id="livebot-bubble" aria-live="polite">يلا نذاكر!</div>
-            <div class="livebot" id="livebot" role="button" tabindex="0" aria-label="بوت غيث الحي — اضغط عليه لينطّ ويشجّعك" onclick="liveBotTap()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();liveBotTap();}">
-              <div class="lb-inner" id="livebot-inner">
-                <svg viewBox="0 0 120 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="روبوت غيث">
-                  <line x1="60" y1="18" x2="60" y2="7" stroke="#C9A227" stroke-width="3.5" stroke-linecap="round"/>
-                  <circle cx="60" cy="6" r="4.6" fill="#C9A227"/>
-                  <rect x="13" y="42" width="8" height="18" rx="4" fill="#C9A227"/>
-                  <rect x="99" y="42" width="8" height="18" rx="4" fill="#C9A227"/>
-                  <rect x="21" y="18" width="78" height="60" rx="17" fill="#12876A" stroke="#C9A227" stroke-width="2.5"/>
-                  <rect x="30" y="28" width="60" height="40" rx="12" fill="#F7F3EA"/>
-                  <circle class="lb-eye" cx="49" cy="46" r="4.6" fill="#083F31"/>
-                  <circle class="lb-eye" cx="71" cy="46" r="4.6" fill="#083F31"/>
-                  <circle cx="40" cy="56" r="3.4" fill="#E7B7A0" opacity=".8"/>
-                  <circle cx="80" cy="56" r="3.4" fill="#E7B7A0" opacity=".8"/>
-                  <path d="M51 57q9 7 18 0" stroke="#083F31" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-                  <path d="M33 88q-13 5-15 18" stroke="#C9A227" stroke-width="6" fill="none" stroke-linecap="round"/>
-                  <path d="M87 88q13 5 15 18" stroke="#C9A227" stroke-width="6" fill="none" stroke-linecap="round"/>
-                  <rect x="33" y="80" width="54" height="34" rx="11" fill="#0A5C46"/>
-                  <rect x="33" y="94" width="54" height="4" fill="#C9A227" opacity=".85"/>
-                  <circle cx="60" cy="89" r="4.2" fill="#C9A227"/>
-                  <ellipse class="lb-foot-l" cx="48" cy="121" rx="10" ry="5.4" fill="#C9A227"/>
-                  <ellipse class="lb-foot-r" cx="72" cy="121" rx="10" ry="5.4" fill="#C9A227"/>
-                </svg>
-              </div>
-            </div>
-            <div class="livebot-ground"></div>
-          </div>
-          <p class="form-note" style="margin-top:8px">اضغط على البوت لينطّ ويشجّعك — وهو يحتفل معك كلما أجبت إجابة صحيحة في المحادثة، ويشجّعك إن تعثّرت. ولو تفضّل الهدوء اضغط «إيقاف الحركة».</p>
+        <div class="livebot-note">
+          <b>بوتك الحي صار حرًّا في كل المنصة</b>
+          <p class="form-note" style="margin:6px 0 0">بوت غيث يتمشّى ويتنطّط خلف صفحات المنصة كلها ويرافقك وقت المذاكرة: يحتفل معك عند الإجابة الصحيحة، ويشجّعك عند الخطأ، ويفكّر معك عند الأسئلة الجديدة، وينعس إذا طال سكونك ثم يصحى وينبّهك بلطف. اضغط عليه في أي صفحة لينطّ ويكلّمك، ومن الزر العائم أسفل الشاشة تقدر توقفه، وتستدعيه من فقاعته متى غاب.</p>
         </div>
       </section>
 
@@ -1666,6 +1666,141 @@
       <div class="wrap foot-note">غيث الأزهر — شرح المواد الشرعية الأزهرية للإعدادي والثانوي • المحتوى موثّق على الكتب الرسمية المقررة</div>
     </footer>
 
+    <!-- ===== بوت غيث الحي: يتجول خلف كامل الصفحة ===== -->
+    <div id="fw-layer">
+      <div id="fw-mover">
+        <div id="fw-bubble" role="status">أهلًا بك!</div>
+        <div id="fw-flip">
+          <div id="fw-jump">
+            <div id="fwbot" role="button" tabindex="0" data-mood="normal" aria-label="بوت غيث الحي — اضغط عليه ليتفاعل معك">
+              <svg viewBox="0 0 120 126" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="بوت غيث">
+                <defs>
+                  <linearGradient id="fwBody" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#25B98D"/>
+                    <stop offset=".55" stop-color="#12876A"/>
+                    <stop offset="1" stop-color="#0A5C46"/>
+                  </linearGradient>
+                  <linearGradient id="fwGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#EBCE6B"/>
+                    <stop offset="1" stop-color="#C9A227"/>
+                  </linearGradient>
+                  <radialGradient id="fwFace" cx=".5" cy=".36" r=".9">
+                    <stop offset="0" stop-color="#FFFDF7"/>
+                    <stop offset="1" stop-color="#F0E5C8"/>
+                  </radialGradient>
+                </defs>
+                <ellipse cx="60" cy="120" rx="30" ry="5" fill="#083F31" opacity=".16"/>
+                <g class="fw-bob">
+                  <line x1="60" y1="16" x2="60" y2="7" stroke="#C9A227" stroke-width="3.4" stroke-linecap="round"/>
+                  <circle cx="60" cy="5.5" r="4" fill="url(#fwGold)"/>
+                  <g class="fw-only fw-only-think">
+                    <circle cx="91" cy="11" r="2.3" fill="#12876A"/>
+                    <circle cx="98" cy="6" r="3.1" fill="#12876A" opacity=".75"/>
+                    <circle cx="106" cy="2" r="3.9" fill="#12876A" opacity=".5"/>
+                  </g>
+                  <g class="fw-only fw-only-sleepy fw-zzz" fill="none" stroke="#12876A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="fw-z1" d="M87 15h7l-7 7h7"/>
+                    <path class="fw-z2" d="M97 4h5.4L97 9.4h5.4"/>
+                  </g>
+                  <g class="fw-only fw-only-celebrate" fill="#C9A227">
+                    <path d="M14 20l1.8 4.4L20.2 26l-4.4 1.8L14 32.2l-1.8-4.4L7.8 26l4.4-1.6z"/>
+                    <path d="M105 32l1.3 3.1 3.1 1.3-3.1 1.3-1.3 3.1-1.3-3.1-3.1-1.3 3.1-1.3z"/>
+                    <circle cx="109" cy="15" r="2.2"/>
+                  </g>
+                  <rect x="12" y="40" width="8" height="20" rx="4" fill="url(#fwGold)"/>
+                  <rect x="100" y="40" width="8" height="20" rx="4" fill="url(#fwGold)"/>
+                  <rect x="19" y="14" width="82" height="64" rx="24" fill="url(#fwBody)"/>
+                  <rect x="19" y="14" width="82" height="64" rx="24" fill="none" stroke="#C9A227" stroke-width="2"/>
+                  <rect x="28" y="23" width="64" height="46" rx="15" fill="url(#fwFace)"/>
+                  <ellipse cx="45" cy="29" rx="13" ry="4.4" fill="#FFF" opacity=".55"/>
+                  <g class="fw-f fw-f-normal">
+                    <path d="M40 33q7-4 14 0" stroke="#0A5C46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <path d="M66 33q7-4 14 0" stroke="#0A5C46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="47" cy="43" rx="5" ry="7.4" fill="#083F31"/>
+                    <ellipse cx="73" cy="43" rx="5" ry="7.4" fill="#083F31"/>
+                    <circle cx="45.2" cy="39.8" r="1.9" fill="#FFF"/>
+                    <circle cx="71.2" cy="39.8" r="1.9" fill="#FFF"/>
+                    <ellipse cx="37.5" cy="54" rx="4.6" ry="3" fill="#E8A58C" opacity=".55"/>
+                    <ellipse cx="82.5" cy="54" rx="4.6" ry="3" fill="#E8A58C" opacity=".55"/>
+                    <path d="M52 55q8 6 16 0" stroke="#083F31" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <g class="fw-f fw-f-happy">
+                    <path d="M40 45q7-8 14 0" stroke="#083F31" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M66 45q7-8 14 0" stroke="#083F31" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="37.5" cy="54" rx="4.6" ry="3" fill="#E8A58C" opacity=".6"/>
+                    <ellipse cx="82.5" cy="54" rx="4.6" ry="3" fill="#E8A58C" opacity=".6"/>
+                    <path d="M49 52q11 13 22 0q-11 6-22 0z" fill="#083F31"/>
+                  </g>
+                  <g class="fw-f fw-f-celebrate">
+                    <path d="M39 32q8-5 16 0" stroke="#0A5C46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                    <path d="M65 32q8-5 16 0" stroke="#0A5C46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                    <path d="M40 44q7-9 14 0" stroke="#083F31" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+                    <path d="M66 44q7-9 14 0" stroke="#083F31" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="37" cy="53" rx="5" ry="3.2" fill="#E8A58C" opacity=".85"/>
+                    <ellipse cx="83" cy="53" rx="5" ry="3.2" fill="#E8A58C" opacity=".85"/>
+                    <ellipse cx="60" cy="58" rx="8.6" ry="6.4" fill="#083F31"/>
+                    <ellipse cx="60" cy="61" rx="5" ry="2.6" fill="#C96F5A"/>
+                  </g>
+                  <g class="fw-f fw-f-cheer">
+                    <path d="M40 31q7-5 14 0" stroke="#0A5C46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <path d="M66 30q7-5 14 0" stroke="#0A5C46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="47" cy="43" rx="5" ry="7.4" fill="#083F31"/>
+                    <circle cx="45.2" cy="39.8" r="1.9" fill="#FFF"/>
+                    <path d="M66 44q7-6 14 0" stroke="#083F31" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="37.5" cy="54" rx="4.6" ry="3" fill="#E8A58C" opacity=".6"/>
+                    <ellipse cx="82.5" cy="54" rx="4.6" ry="3" fill="#E8A58C" opacity=".6"/>
+                    <path d="M51 54q9 7 18 1" stroke="#083F31" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <g class="fw-f fw-f-think">
+                    <path d="M40 30q7-4 14 0" stroke="#0A5C46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <path d="M66 34h14" stroke="#0A5C46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <circle cx="47" cy="40" r="4.4" fill="#083F31"/>
+                    <circle cx="73" cy="40" r="4.4" fill="#083F31"/>
+                    <circle cx="45.8" cy="38.6" r="1.4" fill="#FFF"/>
+                    <circle cx="71.8" cy="38.6" r="1.4" fill="#FFF"/>
+                    <ellipse cx="37.5" cy="53" rx="4.4" ry="2.8" fill="#E8A58C" opacity=".45"/>
+                    <ellipse cx="82.5" cy="53" rx="4.4" ry="2.8" fill="#E8A58C" opacity=".45"/>
+                    <circle cx="61" cy="58" r="2.5" fill="none" stroke="#083F31" stroke-width="2.2"/>
+                  </g>
+                  <g class="fw-f fw-f-sleepy">
+                    <path d="M40 43q7 6 14 0" stroke="#083F31" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                    <path d="M66 43q7 6 14 0" stroke="#083F31" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="37.5" cy="53" rx="4.4" ry="2.8" fill="#E8A58C" opacity=".4"/>
+                    <ellipse cx="82.5" cy="53" rx="4.4" ry="2.8" fill="#E8A58C" opacity=".4"/>
+                    <path d="M56 57q4 3 8 0" stroke="#083F31" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <rect x="50" y="78" width="20" height="6" rx="3" fill="url(#fwGold)"/>
+                  <path d="M37 88q-12 3-14 14" stroke="#0A5C46" stroke-width="7" fill="none" stroke-linecap="round"/>
+                  <g class="fw-arm-r">
+                    <path d="M83 88q12 3 14 14" stroke="#0A5C46" stroke-width="7" fill="none" stroke-linecap="round"/>
+                  </g>
+                  <rect x="35" y="82" width="50" height="32" rx="13" fill="url(#fwBody)"/>
+                  <ellipse cx="60" cy="89" rx="16" ry="5.6" fill="#FFF" opacity=".14"/>
+                  <g stroke="#F7F3EA" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M60 95c-3.4-2.4-7.4-3-11-2.4v10c3.6-.6 7.6 0 11 2.4z"/>
+                    <path d="M60 95c3.4-2.4 7.4-3 11-2.4v10c-3.6-.6-7.6 0-11 2.4z"/>
+                  </g>
+                  <ellipse class="fw-foot-l" cx="48" cy="118" rx="10" ry="5" fill="url(#fwGold)"/>
+                  <ellipse class="fw-foot-r" cx="72" cy="118" rx="10" ry="5" fill="url(#fwGold)"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button type="button" id="fw-toggle" aria-pressed="true">إيقاف البوت</button>
+    <button type="button" id="fw-summon" class="fw-hidden" aria-label="استدعاء بوت غيث" title="استدعاء البوت">
+      <svg viewBox="0 0 48 48" width="34" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="24" y1="10" x2="24" y2="5" stroke="#C9A227" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="24" cy="4" r="2.6" fill="#C9A227"/>
+        <rect x="7" y="10" width="34" height="28" rx="11" fill="#F7F3EA"/>
+        <circle cx="18" cy="22" r="2.6" fill="#083F31"/>
+        <circle cx="30" cy="22" r="2.6" fill="#083F31"/>
+        <path d="M19 29q5 4 10 0" stroke="#083F31" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </button>
+
     <script>
       /* ===== التنقّل بين الشاشات ===== */
       var SCREENS = ['home','library','year','lesson','exam','bot','owner'];
@@ -1678,6 +1813,7 @@
         });
         if(id === 'exam'){ startTimer(); } else { stopTimer(); }
         window.scrollTo({top:0, behavior:'smooth'});
+        if(window.fwBotEvent) fwBotEvent('screen');
         if(anchor){
           setTimeout(function(){
             var el = document.getElementById(anchor);
@@ -1797,6 +1933,7 @@
         fb.textContent = correct
           ? 'أحسنت! إجابة صحيحة — ثبّتت المعلومة، أكمل الدرس.'
           : 'ليست الإجابة الصحيحة. راجع فقرة الشرح بالأعلى ثم انظر للإجابة في ملخص الدرس الختامي.';
+        if(window.fwBotEvent) fwBotEvent(correct ? 'correct' : 'wrong');
         if(ctx === 'lesson'){
           var key = group.getAttribute('data-quiz') === 'lesson-q1' ? 'q1' : 'q2';
           if(!lessonSteps[key]){ lessonSteps[key] = true; updateLessonProgress(); }
@@ -1834,6 +1971,7 @@
         fb.className = 'feedback show ' + (correct ? 'ok' : 'no');
         fb.textContent = correct ? 'إجابة صحيحة.' : 'إجابة غير صحيحة — اقرأ التعليل لتثبيت المعلومة من الكتاب.';
         block.querySelector('.explain').classList.add('show');
+        if(window.fwBotEvent) fwBotEvent(correct ? 'correct' : 'wrong');
         examState.answered++;
         if(correct) examState.score++;
         document.getElementById('exam-answered').textContent = toAr(examState.answered) + ' / ٣';
@@ -1980,119 +2118,263 @@
           ? 'تم إنشاء بوتك يا ' + name + '! أنا «' + botCfg.name + '» بصوت ' + (botCfg.gender === 'f' ? 'أنثى' : 'ذكر') + ' ' + botCfg.voice + '، ومخصّص لك في ' + grade + '. سأشرح لك دروسك بأسلوب معلّمك، وأختبرك من بنك الأسئلة، وأتابع تقدّمك درسًا درسًا. من أين نبدأ؟'
           : 'تم إنشاء بوتك! أنا «' + botCfg.name + '» بصوت ' + (botCfg.gender === 'f' ? 'أنثى' : 'ذكر') + ' ' + botCfg.voice + '، ومخصّص لك في ' + grade + '. اكتب اسمك في النموذج ليخاطبك بوتك باسمك. من أين نبدأ؟';
         addMsg(hello, 'bot');
+        if(window.fwBotEvent) fwBotEvent('built');
         document.querySelector('.chat-box').scrollIntoView({behavior:'smooth', block:'center'});
       }
       renderAvatars();
 
-      /* ===== البوت الحي المتحرك ===== */
-      var LB_PHRASES = ['يلا نذاكر!', 'ركّز، قربت تخلص', 'برافو عليك', 'خطوة خطوة توصَل', 'أحسنت، كمّل كده', 'أنا معك، اسألني أي وقت', 'المذاكرة متعة لما نفهم'];
-      var LB_HAPPY = ['برافووو! إجابة صحيحة', 'الله ينوّر عليك!', 'ممتاز! دي في الجيب', 'أحسنت أحسنت!'];
-      var LB_CHEER = ['ولا يهمّك، جرّب تاني', 'غلطة واحدة ما توقّفناش', 'راجع الدرس وارجع أقوى', 'قريب منها! كمّل'];
-      var lb = {x:12, dir:1, speed:46, on:true, raf:null, last:0, phraseIdx:0, hopInt:null, phraseInt:null, bubbleTO:null};
-      function lbStage(){ return document.getElementById('livebot-stage'); }
-      function lbBot(){ return document.getElementById('livebot'); }
-      function lbBubble(){ return document.getElementById('livebot-bubble'); }
-      function lbInner(){ return document.getElementById('livebot-inner'); }
-      function liveBotSay(text, hold){
-        var b = lbBubble(); if(!b) return;
-        b.textContent = text;
-        b.classList.add('show');
-        if(lb.bubbleTO) clearTimeout(lb.bubbleTO);
-        lb.bubbleTO = setTimeout(function(){ b.classList.remove('show'); }, hold || 2600);
+      /* ===== بوت غيث الحي المتجول — كامل الصفحة، بتعبيرات وانفعالات ===== */
+      var FW_PHRASES = ['يلا نذاكر!', 'ركّز، قربت تخلص', 'خطوة خطوة توصَل', 'أنا معك، اسألني أي وقت', 'المذاكرة متعة لما نفهم', 'قعدة صغيرة تفرق كتير'];
+      var FW_HAPPY = ['برافووو! إجابة صحيحة', 'الله ينوّر عليك!', 'ممتاز! دي في الجيب', 'أحسنت أحسنت!'];
+      var FW_CHEER = ['ولا يهمّك، جرّب تاني', 'غلطة واحدة ما توقّفناش', 'راجع الدرس وارجع أقوى', 'قريب منها! كمّل'];
+      var fw = {x:-130, dir:1, speed:56, on:true, loopOn:false, raf:null, last:0, state:'enter',
+                pauseUntil:0, nextPause:0, mood:'normal', moodTO:null, bubbleTO:null,
+                idle:0, sleeping:false, reduced:false};
+      function fwEl(id){ return document.getElementById(id); }
+      function fwBotEl(){ return fwEl('fwbot'); }
+      function fwName(){ var n = fwEl('st-name'); return n ? n.value.trim() : ''; }
+      function fwSetMood(m, hold){
+        var b = fwBotEl(); if(!b) return;
+        fw.mood = m;
+        b.setAttribute('data-mood', m);
+        if(fw.moodTO){ clearTimeout(fw.moodTO); fw.moodTO = null; }
+        if(hold){
+          fw.moodTO = setTimeout(function(){ if(!fw.sleeping) fwSetMood('normal'); }, hold);
+        }
       }
-      function lbAnim(cls, ms){
-        var inner = lbInner(); if(!inner) return;
-        inner.classList.remove('hop','party');
-        void inner.offsetWidth;
-        inner.classList.add(cls);
-        setTimeout(function(){ inner.classList.remove(cls); }, ms);
+      function fwSay(text, hold){
+        var bub = fwEl('fw-bubble'); if(!bub) return;
+        bub.textContent = text;
+        bub.classList.add('show');
+        if(fw.bubbleTO) clearTimeout(fw.bubbleTO);
+        fw.bubbleTO = setTimeout(function(){ bub.classList.remove('show'); }, hold || 2600);
       }
-      function liveBotHop(){ lbAnim('hop', 580); }
-      function liveBotTap(){
-        if(!lb.on) return;
-        liveBotHop();
-        liveBotSay(LB_PHRASES[Math.floor(Math.random() * LB_PHRASES.length)]);
+      function fwJump(cls, ms){
+        if(fw.reduced) return;
+        var j = fwEl('fw-jump'); if(!j) return;
+        j.classList.remove('fw-hop','fw-party');
+        void j.offsetWidth;
+        j.classList.add(cls);
+        setTimeout(function(){ j.classList.remove(cls); }, ms);
+      }
+      function fwHop(){ fwJump('fw-hop', 580); }
+      function fwParty(){ fwJump('fw-party', 920); }
+      function fwBotEvent(type){
+        fw.idle = 0;
+        fw.sleeping = false;
+        if(!fw.on || !fwBotEl()) return;
+        var name = fwName();
+        if(type === 'correct'){
+          fwSetMood('celebrate', 2300);
+          fwParty();
+          fwSay((name ? 'برافو يا ' + name + '! ' : '') + FW_HAPPY[Math.floor(Math.random() * FW_HAPPY.length)], 3000);
+        } else if(type === 'wrong'){
+          fwSetMood('cheer', 2200);
+          fwHop();
+          fwSay(FW_CHEER[Math.floor(Math.random() * FW_CHEER.length)], 3000);
+        } else if(type === 'question'){
+          fwSetMood('think', 1500);
+        } else if(type === 'screen'){
+          fwSetMood('wave', 1600);
+          if(Math.random() < 0.4) fwSay(FW_PHRASES[Math.floor(Math.random() * FW_PHRASES.length)]);
+        } else if(type === 'built'){
+          fwSetMood('celebrate', 2400);
+          fwParty();
+          fwSay(name ? 'أهلًا يا ' + name + '! بوتك جاهز وأنا معك' : 'بوتك جاهز! يلا نبدأ', 3200);
+        }
       }
       function liveBotReact(userText){
-        if(!lb.on || !lbBot()) return;
+        if(!fw.on) return;
         var t = (userText || '').replace(/\s+/g,' ');
         var seg = (t.indexOf('واجب') > -1) + (t.indexOf('مستحيل') > -1) + (t.indexOf('جائز') > -1);
         if(seg >= 2 || t.indexOf('ذات الله') > -1){
-          lbAnim('party', 880);
-          liveBotSay(LB_HAPPY[Math.floor(Math.random() * LB_HAPPY.length)], 3200);
+          fwBotEvent('correct');
         } else if(t.indexOf('لا أعرف') > -1 || t.indexOf('مش عارف') > -1 || t.indexOf('صعب') > -1 || t.indexOf('لا اعرف') > -1){
-          liveBotHop();
-          liveBotSay(LB_CHEER[Math.floor(Math.random() * LB_CHEER.length)], 3200);
+          fwBotEvent('wrong');
+        } else if(t.indexOf('؟') > -1 || t.indexOf('ما هو') > -1 || t.indexOf('كيف') > -1){
+          fwBotEvent('question');
         } else if(Math.random() < 0.35){
-          liveBotHop();
+          fwHop();
+          fwSetMood('happy', 1200);
         }
       }
-      function lbStep(ts){
-        if(!lb.on) return;
-        var stage = lbStage(), bot = lbBot();
-        if(stage && bot){
-          var w = stage.clientWidth, bw = bot.offsetWidth;
-          if(w > 0 && bw > 0){
-            if(!lb.last) lb.last = ts;
-            var dt = Math.min((ts - lb.last) / 1000, 0.05);
-            lb.x += lb.dir * lb.speed * dt;
-            var max = w - bw - 6;
-            if(lb.x >= max){ lb.x = max; lb.dir = -1; }
-            if(lb.x <= 6){ lb.x = 6; lb.dir = 1; }
-            bot.style.left = lb.x + 'px';
-            bot.style.transform = 'scaleX(' + (lb.dir > 0 ? -1 : 1) + ')';
-            var bub = lbBubble();
-            if(bub){
-              var cx = lb.x + bw / 2;
-              cx = Math.max(64, Math.min(cx, w - 64));
-              bub.style.left = cx + 'px';
+      function fwBotTap(){
+        if(!fw.on) return;
+        fw.idle = 0;
+        if(fw.sleeping){
+          fw.sleeping = false;
+          fwSetMood('happy', 1500);
+          fwHop();
+          fwSay('صحيت! يلا نكمّل مذاكرة');
+          return;
+        }
+        fwHop();
+        fwSetMood('happy', 1300);
+        var n = fwName();
+        var p = FW_PHRASES[Math.floor(Math.random() * FW_PHRASES.length)];
+        fwSay(n && Math.random() < 0.5 ? 'أهلًا يا ' + n + '! ' + p : p);
+      }
+      function fwMaxX(){ return Math.max(10, window.innerWidth - 112); }
+      function fwStep(ts){
+        if(!fw.loopOn) return;
+        var mover = fwEl('fw-mover'), bot = fwBotEl();
+        if(mover && bot){
+          if(!fw.last) fw.last = ts;
+          var dt = Math.min((ts - fw.last) / 1000, 0.05);
+          var now = performance.now();
+          var walking = false;
+          if(fw.state === 'enter'){
+            fw.x += fw.dir * fw.speed * 1.6 * dt;
+            walking = true;
+            if(fw.x >= 70) fw.state = 'roam';
+          } else if(fw.state === 'exit'){
+            fw.x += fw.dir * fw.speed * 1.7 * dt;
+            walking = true;
+            if(fw.x < -125 || fw.x > window.innerWidth + 10){
+              fwFinishHide();
+              fw.loopOn = false;
+              fw.last = ts;
+              return;
+            }
+          } else if(!fw.sleeping){
+            if(now < fw.pauseUntil){
+              walking = false;
+            } else {
+              walking = true;
+              fw.x += fw.dir * fw.speed * dt;
+              var max = fwMaxX();
+              if(fw.x >= max){ fw.x = max; fw.dir = -1; }
+              if(fw.x <= 4){ fw.x = 4; fw.dir = 1; }
+              if(!fw.nextPause) fw.nextPause = now + 4000 + Math.random() * 5000;
+              if(now > fw.nextPause){
+                fw.pauseUntil = now + 1600 + Math.random() * 2200;
+                fw.nextPause = now + 6000 + Math.random() * 6000;
+                if(Math.random() < 0.5) fwHop();
+              }
             }
           }
+          mover.style.transform = 'translateX(' + fw.x + 'px)';
+          fwEl('fw-flip').style.transform = 'scaleX(' + (fw.dir > 0 ? 1 : -1) + ')';
+          bot.classList.toggle('fw-walking', walking && !fw.sleeping);
         }
-        lb.last = ts;
-        lb.raf = requestAnimationFrame(lbStep);
+        fw.last = ts;
+        fw.raf = requestAnimationFrame(fwStep);
       }
-      function lbStartTimers(){
-        lbStopTimers();
-        lb.hopInt = setInterval(function(){ if(lb.on && lbStage() && lbStage().clientWidth > 0 && Math.random() < 0.8) liveBotHop(); }, 4600);
-        lb.phraseInt = setInterval(function(){
-          if(lb.on && lbStage() && lbStage().clientWidth > 0){
-            lb.phraseIdx = (lb.phraseIdx + 1) % LB_PHRASES.length;
-            liveBotSay(LB_PHRASES[lb.phraseIdx]);
-          }
-        }, 8000);
+      function fwFinishHide(){
+        fwEl('fw-layer').style.display = 'none';
+        fwEl('fw-summon').classList.remove('fw-hidden');
       }
-      function lbStopTimers(){
-        if(lb.hopInt) clearInterval(lb.hopInt);
-        if(lb.phraseInt) clearInterval(lb.phraseInt);
-        lb.hopInt = lb.phraseInt = null;
-      }
-      function toggleLiveBot(){
-        lb.on = !lb.on;
-        var btn = document.getElementById('livebot-toggle');
-        var stage = lbStage();
-        if(btn){
-          btn.textContent = lb.on ? 'إيقاف الحركة' : 'تشغيل الحركة';
-          btn.setAttribute('aria-pressed', lb.on ? 'true' : 'false');
+      function fwHide(){
+        if(!fw.on) return;
+        fw.on = false;
+        fw.sleeping = false;
+        fwSetMood('normal');
+        var bub = fwEl('fw-bubble'); if(bub) bub.classList.remove('show');
+        var tg = fwEl('fw-toggle');
+        tg.textContent = 'تشغيل البوت';
+        tg.setAttribute('aria-pressed', 'false');
+        if(fw.reduced){
+          fwFinishHide();
+          return;
         }
-        if(stage) stage.classList.toggle('lb-paused', !lb.on);
-        if(lb.on){
-          lb.last = 0;
-          lb.raf = requestAnimationFrame(lbStep);
-          lbStartTimers();
-          liveBotSay('رجعنا! يلا نكمّل مذاكرة');
+        fw.state = 'exit';
+        fw.dir = fw.x < window.innerWidth / 2 ? -1 : 1;
+        if(!fw.loopOn){
+          fw.loopOn = true;
+          fw.last = 0;
+          fw.raf = requestAnimationFrame(fwStep);
+        }
+      }
+      function fwSummon(){
+        if(fw.on) return;
+        fw.on = true;
+        fw.idle = 0;
+        fw.sleeping = false;
+        fwEl('fw-layer').style.display = '';
+        fwEl('fw-summon').classList.add('fw-hidden');
+        var tg = fwEl('fw-toggle');
+        tg.textContent = 'إيقاف البوت';
+        tg.setAttribute('aria-pressed', 'true');
+        fwSetMood('wave', 2000);
+        if(fw.reduced){
+          fw.x = 20;
+          fw.state = 'roam';
+          fwEl('fw-mover').style.transform = 'translateX(20px)';
         } else {
-          if(lb.raf) cancelAnimationFrame(lb.raf);
-          lb.raf = null;
-          lbStopTimers();
-          var b = lbBubble(); if(b) b.classList.remove('show');
+          fw.x = -125;
+          fw.dir = 1;
+          fw.state = 'enter';
+          fw.loopOn = true;
+          fw.last = 0;
+          if(fw.raf) cancelAnimationFrame(fw.raf);
+          fw.raf = requestAnimationFrame(fwStep);
         }
+        var name = fwName();
+        setTimeout(function(){
+          fwHop();
+          fwSay(name ? 'رجعت يا ' + name + '! يلا نذاكر' : 'رجعت! يلا نذاكر', 3000);
+        }, 450);
       }
-      (function initLiveBot(){
-        if(!lbBot()) return;
-        lb.raf = requestAnimationFrame(lbStep);
-        lbStartTimers();
-        setTimeout(function(){ liveBotSay('أهلًا! أنا بوتك الحي، أمشي معك وقت المذاكرة', 3400); }, 900);
+      (function initFwBot(){
+        var bot = fwBotEl(); if(!bot) return;
+        fw.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        bot.addEventListener('click', fwBotTap);
+        bot.addEventListener('keydown', function(e){
+          if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fwBotTap(); }
+        });
+        fwEl('fw-toggle').addEventListener('click', function(){ if(fw.on) fwHide(); else fwSummon(); });
+        fwEl('fw-summon').addEventListener('click', fwSummon);
+        ['pointerdown','keydown','touchstart'].forEach(function(ev){
+          window.addEventListener(ev, function(){
+            if(!fw.on) return;
+            if(fw.sleeping){
+              fw.sleeping = false;
+              fw.idle = 0;
+              fwSetMood('happy', 1400);
+              fwSay('صحيت! يلا نكمّل');
+            } else {
+              fw.idle = 0;
+            }
+          }, {passive:true});
+        });
+        setInterval(function(){
+          if(!fw.on) return;
+          fw.idle++;
+          if(fw.idle === 45 && !fw.sleeping){
+            fw.sleeping = true;
+            fwSetMood('sleepy');
+            fwSay('بدأت أنعس… لو احتجتني اضغط عليّ', 2400);
+          }
+          if(fw.idle >= 85){
+            fw.sleeping = false;
+            fw.idle = 0;
+            fwSetMood('wave', 1800);
+            fwHop();
+            var n = fwName();
+            fwSay(n ? 'يا ' + n + '، لسه مكمّلين؟ خطوة صغيرة ونخلّص' : 'لسه صاحي؟ يلا خطوة صغيرة ونكمّل', 3200);
+          }
+        }, 1000);
+        setInterval(function(){
+          if(fw.on && !fw.sleeping && Math.random() < 0.5){
+            fwSay(FW_PHRASES[Math.floor(Math.random() * FW_PHRASES.length)]);
+          }
+        }, 11000);
+        if(fw.reduced){
+          fw.x = 20;
+          fw.state = 'roam';
+          fwEl('fw-mover').style.transform = 'translateX(20px)';
+          setTimeout(function(){
+            fwSetMood('wave', 1800);
+            fwSay('أهلًا! أنا بوت غيث، معك وقت المذاكرة', 3200);
+          }, 600);
+        } else {
+          fw.loopOn = true;
+          fw.raf = requestAnimationFrame(fwStep);
+          setTimeout(function(){
+            fwSetMood('wave', 2000);
+            fwSay('أهلًا! أنا بوت غيث، أمشي معك وقت المذاكرة', 3400);
+          }, 800);
+        }
       })();
 
       /* ===== دخول المالك ولوحة التحكم ===== */
