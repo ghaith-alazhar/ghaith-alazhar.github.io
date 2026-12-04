@@ -422,7 +422,7 @@
         width:104px;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;
         filter:drop-shadow(0 5px 9px rgba(8,63,49,.22));
       }
-      #fwbot svg{display:block;width:100%;height:auto}
+      #fwbot-img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
       #fwbot:focus-visible{outline:2px solid var(--emerald);outline-offset:2px;border-radius:18px}
       #fw-bubble{
         position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%) translateY(4px);
@@ -452,6 +452,10 @@
       /* الحركات */
       .fw-bob{animation:fwBob 1.7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
       @keyframes fwBob{from{transform:translateY(0)}to{transform:translateY(-1.8px)}}
+      /* طفو صورة الروبوت الحقيقي (v4) */
+      #fwbot-img{animation:fwBob 1.7s ease-in-out infinite alternate;transform-origin:50% 100%}
+      #fwbot.fw-walking #fwbot-img{animation-duration:.34s}
+      #fwbot[data-mood="sleepy"] #fwbot-img{animation:fwSway 2.6s ease-in-out infinite alternate}
       #fwbot.fw-walking .fw-bob{animation-duration:.34s}
       .fw-foot-l,.fw-foot-r{transform-box:fill-box;transform-origin:center}
       #fwbot.fw-walking .fw-foot-l{animation:fwStep .34s ease-in-out infinite alternate}
@@ -491,7 +495,7 @@
         #fw-bubble{font-size:.8rem}
       }
       @media (prefers-reduced-motion: reduce){
-        .fw-bob,.fw-foot-l,.fw-foot-r,.fw-arm-r,.fw-zzz path,#fw-summon{animation:none !important}
+        .fw-bob,.fw-foot-l,.fw-foot-r,.fw-arm-r,.fw-zzz path,#fw-summon,#fwbot-img{animation:none !important}
         #fw-jump.fw-hop,#fw-jump.fw-party{animation:none !important}
       }
 
@@ -1759,124 +1763,14 @@
       <div class="wrap foot-note">غيث الأزهر — شرح المواد الشرعية الأزهرية للإعدادي والثانوي • المحتوى موثّق على الكتب الرسمية المقررة</div>
     </footer>
 
-    <!-- ===== بوت غيث الحي: يتجول أمام كامل الصفحة في كل الاتجاهات ===== -->
+    <!-- ===== بوت غيث الحي v4 (صورة الروبوت الحقيقية): يتجول أمام كامل الصفحة في كل الاتجاهات ===== -->
     <div id="fw-layer">
       <div id="fw-mover">
         <div id="fw-bubble" role="status">أهلًا بك!</div>
         <div id="fw-flip">
           <div id="fw-jump">
             <div id="fwbot" role="button" tabindex="0" data-mood="normal" aria-label="بوت غيث الحي — اضغط عليه ليتفاعل معك">
-              <svg viewBox="0 0 120 126" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="بوت غيث">
-                <defs>
-                  <linearGradient id="fwBody" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#25B98D"/>
-                    <stop offset=".55" stop-color="#12876A"/>
-                    <stop offset="1" stop-color="#0A5C46"/>
-                  </linearGradient>
-                  <linearGradient id="fwGold" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#EBCE6B"/>
-                    <stop offset="1" stop-color="#C9A227"/>
-                  </linearGradient>
-                  <radialGradient id="fwFace" cx=".5" cy=".36" r=".9">
-                    <stop offset="0" stop-color="#FFFDF7"/>
-                    <stop offset="1" stop-color="#F0E5C8"/>
-                  </radialGradient>
-                </defs>
-                <ellipse cx="60" cy="120" rx="30" ry="5" fill="#083F31" opacity=".16"/>
-                <g class="fw-bob">
-                  <line x1="60" y1="16" x2="60" y2="7" stroke="#C9A227" stroke-width="3.4" stroke-linecap="round"/>
-                  <circle cx="60" cy="5.5" r="4" fill="url(#fwGold)"/>
-                  <g class="fw-only fw-only-think">
-                    <circle cx="91" cy="11" r="2.3" fill="#12876A"/>
-                    <circle cx="98" cy="6" r="3.1" fill="#12876A" opacity=".75"/>
-                    <circle cx="106" cy="2" r="3.9" fill="#12876A" opacity=".5"/>
-                  </g>
-                  <g class="fw-only fw-only-sleepy fw-zzz" fill="none" stroke="#12876A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <path class="fw-z1" d="M87 15h7l-7 7h7"/>
-                    <path class="fw-z2" d="M97 4h5.4L97 9.4h5.4"/>
-                  </g>
-                  <g class="fw-only fw-only-celebrate" fill="#C9A227">
-                    <path d="M14 20l1.8 4.4L20.2 26l-4.4 1.8L14 32.2l-1.8-4.4L7.8 26l4.4-1.6z"/>
-                    <path d="M105 32l1.3 3.1 3.1 1.3-3.1 1.3-1.3 3.1-1.3-3.1-3.1-1.3 3.1-1.3z"/>
-                    <circle cx="109" cy="15" r="2.2"/>
-                  </g>
-                  <rect x="12" y="40" width="8" height="20" rx="4" fill="url(#fwGold)"/>
-                  <rect x="100" y="40" width="8" height="20" rx="4" fill="url(#fwGold)"/>
-                  <rect x="19" y="14" width="82" height="64" rx="24" fill="url(#fwBody)"/>
-                  <rect x="19" y="14" width="82" height="64" rx="24" fill="none" stroke="#C9A227" stroke-width="2"/>
-                  <rect x="28" y="23" width="64" height="46" rx="15" fill="url(#fwFace)"/>
-                  <ellipse cx="45" cy="29" rx="13" ry="4.4" fill="#FFF" opacity=".55"/>
-                  <g class="fw-f fw-f-normal">
-                    <path d="M40 33q7-4 14 0" stroke="#0A5C46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                    <path d="M66 33q7-4 14 0" stroke="#0A5C46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                    <ellipse cx="47" cy="43" rx="5" ry="7.4" fill="#083F31"/>
-                    <ellipse cx="73" cy="43" rx="5" ry="7.4" fill="#083F31"/>
-                    <circle cx="45.2" cy="39.8" r="1.9" fill="#FFF"/>
-                    <circle cx="71.2" cy="39.8" r="1.9" fill="#FFF"/>
-                    <ellipse cx="37.5" cy="54" rx="4.6" ry="3" fill="#E8A58C" opacity=".55"/>
-                    <ellipse cx="82.5" cy="54" rx="4.6" ry="3" fill="#E8A58C" opacity=".55"/>
-                    <path d="M52 55q8 6 16 0" stroke="#083F31" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-                  </g>
-                  <g class="fw-f fw-f-happy">
-                    <path d="M40 45q7-8 14 0" stroke="#083F31" stroke-width="3" fill="none" stroke-linecap="round"/>
-                    <path d="M66 45q7-8 14 0" stroke="#083F31" stroke-width="3" fill="none" stroke-linecap="round"/>
-                    <ellipse cx="37.5" cy="54" rx="4.6" ry="3" fill="#E8A58C" opacity=".6"/>
-                    <ellipse cx="82.5" cy="54" rx="4.6" ry="3" fill="#E8A58C" opacity=".6"/>
-                    <path d="M49 52q11 13 22 0q-11 6-22 0z" fill="#083F31"/>
-                  </g>
-                  <g class="fw-f fw-f-celebrate">
-                    <path d="M39 32q8-5 16 0" stroke="#0A5C46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-                    <path d="M65 32q8-5 16 0" stroke="#0A5C46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-                    <path d="M40 44q7-9 14 0" stroke="#083F31" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-                    <path d="M66 44q7-9 14 0" stroke="#083F31" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-                    <ellipse cx="37" cy="53" rx="5" ry="3.2" fill="#E8A58C" opacity=".85"/>
-                    <ellipse cx="83" cy="53" rx="5" ry="3.2" fill="#E8A58C" opacity=".85"/>
-                    <ellipse cx="60" cy="58" rx="8.6" ry="6.4" fill="#083F31"/>
-                    <ellipse cx="60" cy="61" rx="5" ry="2.6" fill="#C96F5A"/>
-                  </g>
-                  <g class="fw-f fw-f-cheer">
-                    <path d="M40 31q7-5 14 0" stroke="#0A5C46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                    <path d="M66 30q7-5 14 0" stroke="#0A5C46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                    <ellipse cx="47" cy="43" rx="5" ry="7.4" fill="#083F31"/>
-                    <circle cx="45.2" cy="39.8" r="1.9" fill="#FFF"/>
-                    <path d="M66 44q7-6 14 0" stroke="#083F31" stroke-width="3" fill="none" stroke-linecap="round"/>
-                    <ellipse cx="37.5" cy="54" rx="4.6" ry="3" fill="#E8A58C" opacity=".6"/>
-                    <ellipse cx="82.5" cy="54" rx="4.6" ry="3" fill="#E8A58C" opacity=".6"/>
-                    <path d="M51 54q9 7 18 1" stroke="#083F31" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-                  </g>
-                  <g class="fw-f fw-f-think">
-                    <path d="M40 30q7-4 14 0" stroke="#0A5C46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                    <path d="M66 34h14" stroke="#0A5C46" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                    <circle cx="47" cy="40" r="4.4" fill="#083F31"/>
-                    <circle cx="73" cy="40" r="4.4" fill="#083F31"/>
-                    <circle cx="45.8" cy="38.6" r="1.4" fill="#FFF"/>
-                    <circle cx="71.8" cy="38.6" r="1.4" fill="#FFF"/>
-                    <ellipse cx="37.5" cy="53" rx="4.4" ry="2.8" fill="#E8A58C" opacity=".45"/>
-                    <ellipse cx="82.5" cy="53" rx="4.4" ry="2.8" fill="#E8A58C" opacity=".45"/>
-                    <circle cx="61" cy="58" r="2.5" fill="none" stroke="#083F31" stroke-width="2.2"/>
-                  </g>
-                  <g class="fw-f fw-f-sleepy">
-                    <path d="M40 43q7 6 14 0" stroke="#083F31" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-                    <path d="M66 43q7 6 14 0" stroke="#083F31" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-                    <ellipse cx="37.5" cy="53" rx="4.4" ry="2.8" fill="#E8A58C" opacity=".4"/>
-                    <ellipse cx="82.5" cy="53" rx="4.4" ry="2.8" fill="#E8A58C" opacity=".4"/>
-                    <path d="M56 57q4 3 8 0" stroke="#083F31" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-                  </g>
-                  <rect x="50" y="78" width="20" height="6" rx="3" fill="url(#fwGold)"/>
-                  <path d="M37 88q-12 3-14 14" stroke="#0A5C46" stroke-width="7" fill="none" stroke-linecap="round"/>
-                  <g class="fw-arm-r">
-                    <path d="M83 88q12 3 14 14" stroke="#0A5C46" stroke-width="7" fill="none" stroke-linecap="round"/>
-                  </g>
-                  <rect x="35" y="82" width="50" height="32" rx="13" fill="url(#fwBody)"/>
-                  <ellipse cx="60" cy="89" rx="16" ry="5.6" fill="#FFF" opacity=".14"/>
-                  <g stroke="#F7F3EA" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M60 95c-3.4-2.4-7.4-3-11-2.4v10c3.6-.6 7.6 0 11 2.4z"/>
-                    <path d="M60 95c3.4-2.4 7.4-3 11-2.4v10c-3.6-.6-7.6 0-11 2.4z"/>
-                  </g>
-                  <ellipse class="fw-foot-l" cx="48" cy="118" rx="10" ry="5" fill="url(#fwGold)"/>
-                  <ellipse class="fw-foot-r" cx="72" cy="118" rx="10" ry="5" fill="url(#fwGold)"/>
-                </g>
-              </svg>
+              <img id="fwbot-img" src="assets/bot.png" alt="بوت غيث" draggable="false">
             </div>
           </div>
         </div>
