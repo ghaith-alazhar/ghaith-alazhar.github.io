@@ -262,7 +262,8 @@
       .idx-row:hover{color:var(--emerald)}
       .idx-row .l-num{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--good-bg);color:var(--emerald-deep);font-weight:900;border:1.5px solid var(--emerald);font-size:.92rem}
       .idx-row .idx-arrow{margin-inline-start:auto;color:var(--gold);font-weight:900}
-      .books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:10px}
+      .books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:10px;align-items:start}
+      .book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:10px;align-items:start}
       .book-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
       .book-cover{width:150px;border-radius:8px;box-shadow:0 6px 18px rgba(7,59,44,.18)}
       .book-title{font-size:1.05rem;font-weight:800}
@@ -492,9 +493,9 @@
       #fw-bubble{
         position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%) translateY(4px);
         background:#FFF;border:1.5px solid var(--gold);color:#22301F;border-radius:13px;
-        padding:4px 12px;font-size:.88rem;font-weight:800;white-space:nowrap;
+        padding:4px 12px;font-size:.88rem;font-weight:800;white-space:normal;text-align:center;line-height:1.5;
         box-shadow:0 4px 14px rgba(8,63,49,.18);opacity:0;transition:opacity .25s,transform .25s;
-        pointer-events:none;max-width:230px;overflow:hidden;text-overflow:ellipsis;
+        pointer-events:none;width:max-content;max-width:min(230px,72vw);
       }
       #fw-bubble.show{opacity:1;transform:translateX(-50%) translateY(0)}
       #fw-bubble::after{
@@ -674,6 +675,7 @@
         padding:10px 16px;font-weight:800;color:var(--emerald-deep);margin:0 0 18px;
       }
       @media (prefers-color-scheme: dark){.lib-hint{color:var(--gold-soft);border-color:var(--gold)}}
+      .y-meta,.lib-count,.l-num{font-family:"Amiri",serif}
       .lib-count{color:var(--ink-soft);font-size:.92rem;margin:0 0 14px}
       .lib-count b{color:var(--emerald)}
       .lib-empty{
@@ -811,8 +813,8 @@
         <nav class="mainnav" aria-label="شاشات المنصة">
           <button type="button" data-nav="home" class="active" onclick="go('home')">الرئيسية</button>
           <button type="button" data-nav="library" onclick="go('library')">مكتبة الدروس</button>
-          <button type="button" data-nav="year" onclick="go('home','years-reg')">صفحة السنة</button>
-          <button type="button" data-nav="lesson" onclick="go('lesson')">الدرس</button>
+          <button type="button" data-nav="year" onclick="openYear('g1')">صفحة السنة</button>
+          <button type="button" data-nav="lesson" onclick="openLesson('التوحيد',0)">الدرس</button>
           <button type="button" data-nav="exam" onclick="go('exam')">الامتحان</button>
           <button type="button" data-nav="bot" onclick="go('bot')">بوت الطالب</button>
           <button type="button" data-nav="owner" class="owner" onclick="go('owner')">دخول المالك</button>
@@ -824,15 +826,15 @@
       </div>
       <div class="sections-strip">
         <div class="wrap sections-in">
-          <button type="button" class="sec-btn" onclick="go('home','years-reg')">
+          <button type="button" class="sec-btn" onclick="openYear('g1')">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
             جدول الدروس
           </button>
-          <button type="button" class="sec-btn" onclick="go('lesson')">
+          <button type="button" class="sec-btn" onclick="openLesson('التوحيد',0)">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
             الشرح
           </button>
-          <button type="button" class="sec-btn" onclick="go('lesson','review')">
+          <button type="button" class="sec-btn" onclick="openLesson('التوحيد',0,'review')">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
             المراجعة
           </button>
@@ -958,7 +960,7 @@
         <div class="stat-grid" style="margin:26px 0 4px">
           <div class="stat"><div class="n">٨٤</div><div class="t">درسًا مفرّغًا وموثّقًا في مكتبة الدروس</div></div>
           <div class="stat"><div class="n">٢٥٠</div><div class="t">فيديو شرح مفهرسًا في قوائم المصادر</div></div>
-          <div class="stat"><div class="n">٣٦</div><div class="t">كتابًا رسميًا مقررًا بمكتبة غيث</div></div>
+          <div class="stat"><div class="n">٣٥</div><div class="t">كتابًا رسميًا مقررًا بمكتبة غيث</div></div>
           <div class="stat"><div class="n">١٤٤٬٢١٢</div><div class="t">كلمة مفرّغة من شروح المعلّمين</div></div>
         </div>
         <div style="text-align:center;margin:14px 0 2px">
@@ -978,7 +980,7 @@
           <div class="stat"><div class="n">٨٤</div><div class="t">درسًا مفرّغًا حتى الآن</div></div>
           <div class="stat"><div class="n">٣٣</div><div class="t">درسًا — الصف الأول الإعدادي</div></div>
           <div class="stat"><div class="n">٢٥</div><div class="t">درسًا — الصف الثاني الإعدادي</div></div>
-          <div class="stat"><div class="n">١٩</div><div class="t">دروس — الصف الثالث الإعدادي</div>
+          <div class="stat"><div class="n">١٩</div><div class="t">دروس — الصف الثالث الإعدادي</div></div>
           <div class="stat"><div class="n">٧</div><div class="t">درس — الصف الأول الثانوي</div></div></div>
           <div class="stat"><div class="n">١٤٤٬٢١٢</div><div class="t">كلمة مفرّغة وموثّقة</div></div>
         </div>
@@ -1036,35 +1038,35 @@
           <h3 class="lib-group-head" data-grade="g1">التفسير — الصف الأول الإعدادي</h3>
         <article class="lib-card" data-grade="g1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
-          <h3 class="lib-title">الموضوع الأول</h3>
+          <h3 class="lib-title">الموضوع الأول — الداعي إلى الخير</h3>
           <p class="lib-meta">الصف الأول الإعدادي • الترم الأول • ١٬١٧٩ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=vrWF9d6M9VM" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         <article class="lib-card" data-grade="g1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
-          <h3 class="lib-title">الموضوع الثاني</h3>
+          <h3 class="lib-title">الموضوع الثاني — فضل الإنفاق في سبيل الله</h3>
           <p class="lib-meta">الصف الأول الإعدادي • الترم الأول • ١٬٦٠٧ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=XWix9DVaoPQ" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         <article class="lib-card" data-grade="g1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span></div>
-          <h3 class="lib-title">الموضوع الثالث</h3>
+          <h3 class="lib-title">الموضوع الثالث — الآيات الدالة على عظمة الله تعالى وقدرته</h3>
           <p class="lib-meta">الصف الأول الإعدادي • الترم الأول • ١٬١٤٢ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=fG7iGNBkIJg" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         <article class="lib-card" data-grade="g1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span></div>
-          <h3 class="lib-title">الموضوع الرابع</h3>
+          <h3 class="lib-title">الموضوع الرابع — المساواة بين الناس في الخلق</h3>
           <p class="lib-meta">الصف الأول الإعدادي • الترم الأول • ٩٤٣ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=4HQjD-ZYCIo" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         <article class="lib-card" data-grade="g1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span></div>
-          <h3 class="lib-title">الموضوع الخامس</h3>
+          <h3 class="lib-title">الموضوع الخامس — آداب التحية في الإسلام</h3>
           <p class="lib-meta">الصف الأول الإعدادي • الترم الأول • ٧٤٩ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=E6ASnFJRZD4" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
@@ -1272,21 +1274,21 @@
         </article>
         <article class="lib-card" data-grade="g2">
           <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span></div>
-          <h3 class="lib-title">الموضوع الثاني</h3>
+          <h3 class="lib-title">الموضوع الثاني — التناجي بالخير</h3>
           <p class="lib-meta">الصف الثاني الإعدادي • الترم الأول • ١٬٣٣٢ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=18Fvu2hkUos" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         <article class="lib-card" data-grade="g2">
           <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span></div>
-          <h3 class="lib-title">الموضوع الثالث</h3>
+          <h3 class="lib-title">الموضوع الثالث — إنصاف أهل الكتاب</h3>
           <p class="lib-meta">الصف الثاني الإعدادي • الترم الأول • ١٬٤٥٣ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=dyDeiMUptdY" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         <article class="lib-card" data-grade="g2">
           <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span></div>
-          <h3 class="lib-title">الموضوع الرابع</h3>
+          <h3 class="lib-title">الموضوع الرابع — إباحة الزينة والطيبات</h3>
           <p class="lib-meta">الصف الثاني الإعدادي • الترم الأول • ١٬٦٤١ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=KKq1TxzoAW0" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
@@ -2012,7 +2014,7 @@
           <p id="exam-advice" style="color:var(--ink-soft);margin:0 0 16px"></p>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
             <button type="button" class="btn btn-emerald" onclick="resetExam()">إعادة الامتحان</button>
-            <button type="button" class="btn btn-outline" onclick="go('lesson')">راجع الدرس مرة أخرى</button>
+            <button type="button" class="btn btn-outline" onclick="openLesson('التوحيد',0)">راجع الدرس مرة أخرى</button>
           </div>
         </div>
       </section>
@@ -2157,7 +2159,7 @@
             <div class="stat"><div class="n">٦</div><div class="t">صفوف دراسية (إعدادي وثانوي)</div></div>
             <div class="stat"><div class="n">٢١</div><div class="t">درسًا في الترم الأول — أولى إعدادي</div></div>
             <div class="stat"><div class="n">٥٨</div><div class="t">نموذجًا استرشاديًا رسميًا ببنك الأسئلة</div></div>
-            <div class="stat"><div class="n">٣٦</div><div class="t">كتابًا رسميًا بمكتبة المنصة</div></div>
+            <div class="stat"><div class="n">٣٥</div><div class="t">كتابًا رسميًا بمكتبة المنصة</div></div>
           </div>
 
           <div class="admin-tabs" role="group" aria-label="أقسام لوحة التحكم">
@@ -2172,8 +2174,8 @@
             <div class="tbl-scroll"><table class="tbl">
               <thead><tr><th>الدرس</th><th>المادة / الصف</th><th>الحالة</th><th>إجراءات</th></tr></thead>
               <tbody>
-                <tr><td data-l="الدرس">مبادئ علم التوحيد</td><td data-l="المادة / الصف">التوحيد — أولى إعدادي</td><td data-l="الحالة"><span class="pill pub">منشور</span></td><td data-l="إجراءات"><button type="button" class="mini-btn" onclick="go('lesson')">معاينة</button> <button type="button" class="mini-btn">تعديل</button></td></tr>
-                <tr><td data-l="الدرس">أقسام الحكم العقلي</td><td data-l="المادة / الصف">التوحيد — أولى إعدادي</td><td data-l="الحالة"><span class="pill pub">منشور</span></td><td data-l="إجراءات"><button type="button" class="mini-btn" onclick="go('lesson')">معاينة</button> <button type="button" class="mini-btn">تعديل</button></td></tr>
+                <tr><td data-l="الدرس">مبادئ علم التوحيد</td><td data-l="المادة / الصف">التوحيد — أولى إعدادي</td><td data-l="الحالة"><span class="pill pub">منشور</span></td><td data-l="إجراءات"><button type="button" class="mini-btn" onclick="openLesson('التوحيد',0)">معاينة</button> <button type="button" class="mini-btn">تعديل</button></td></tr>
+                <tr><td data-l="الدرس">أقسام الحكم العقلي</td><td data-l="المادة / الصف">التوحيد — أولى إعدادي</td><td data-l="الحالة"><span class="pill pub">منشور</span></td><td data-l="إجراءات"><button type="button" class="mini-btn" onclick="openLesson('التوحيد',1)">معاينة</button> <button type="button" class="mini-btn">تعديل</button></td></tr>
                 <tr><td data-l="الدرس">تفسير سورة النبأ (١)</td><td data-l="المادة / الصف">التفسير — أولى إعدادي</td><td data-l="الحالة"><span class="pill draft">قيد الإعداد</span></td><td data-l="إجراءات"><button type="button" class="mini-btn">تعديل</button> <button type="button" class="mini-btn goldb">نشر</button></td></tr>
                 <tr><td data-l="الدرس">حديث: إنما الأعمال بالنيات</td><td data-l="المادة / الصف">الحديث — أولى إعدادي</td><td data-l="الحالة"><span class="pill draft">قيد الإعداد</span></td><td data-l="إجراءات"><button type="button" class="mini-btn">تعديل</button> <button type="button" class="mini-btn goldb">نشر</button></td></tr>
               </tbody>
@@ -2499,7 +2501,7 @@
           html += '<div class="idx-subj"><div class="idx-subj-head"><h3>' + subj + '</h3><span class="idx-count">' + toAr(groups[subj].length) + ' موضوعًا</span></div>';
           groups[subj].forEach(function(L){
             var i = IDX.push({g: g, subj: subj, t: L.t, href: L.href}) - 1;
-            html += '<button type="button" class="idx-row" onclick="openTopicIdx(' + i + ')"><span class="l-num">' + toAr(IDX.length) + '</span><span>' + L.t + '</span><span class="idx-arrow">←</span></button>';
+            html += '<button type="button" class="idx-row" onclick="openTopicIdx(' + i + ')"><span class="l-num">' + toAr(groups[subj].indexOf(L) + 1) + '</span><span>' + L.t + '</span><span class="idx-arrow">←</span></button>';
           });
           html += '</div>';
         });
@@ -2533,6 +2535,7 @@
         if(b) b.style.display = 'none';
       });
       window.LESSON_CTX = {subject: it.subj, grade: it.g};
+        var pbBtn = document.getElementById('lesson-pdf-btn'); if(pbBtn) pbBtn.style.display = 'none';
         document.getElementById('lesson-crumb').innerHTML = (GRADE_NAMES[it.g] || '') + ' ← ' + it.subj + ' ← <b>' + it.t + '</b>';
         document.getElementById('lesson-title').textContent = it.t;
         document.getElementById('lesson-lead').textContent = 'مادة ' + it.subj + ' — ' + (GRADE_NAMES[it.g] || '') + '. درس مفرّغ وموثّق في مكتبة غيث.';
@@ -2570,7 +2573,7 @@
       /* ===== جدول الدروس حسب المادة ===== */
       var LESSONS = {
         'التوحيد': [
-          {t:'مبادئ علم التوحيد', s:'تعريف العلم وموضوعه وحكمه وفضله', st:'done', stx:'أكملتَ الشرح'},
+          {t:'مبادئ علم التوحيد', s:'تعريف العلم وموضوعه وحكمه وفضله', st:'new', stx:'جديد'},
           {t:'أقسام الحكم العقلي', s:'الواجب والمستحيل والجائز', st:'new', stx:'جديد'},
           {t:'أقسام الحكم الشرعي', s:'الفرق بين الحكمين العقلي والشرعي', st:'new', stx:'جديد'},
           {t:'ما يجب لله تعالى وما يستحيل وما يجوز', s:'مدخل صفات الله تعالى', st:'new', stx:'جديد'},
@@ -2604,7 +2607,7 @@
       var AR_NUM = ['١','٢','٣','٤','٥','٦','٧','٨','٩'];
       function renderLessons(subject){
         var list = document.getElementById('lesson-list');
-        document.getElementById('schedule-title').textContent = 'جدول الدروس — ' + subject;
+        document.getElementById('schedule-title').textContent = 'جدول الدروس — ' + subject + ' (الترم الأول)';
         var html = '';
         LESSONS[subject].forEach(function(l, i){
           var stCls = l.st === 'done' ? 'status-done' : (l.st === 'prog' ? 'status-prog' : '');
@@ -3227,7 +3230,9 @@
       function renderLessonBody(subject, idx){
         var B = LESSON_BODIES[subject + '|' + idx];
         if(!B) return;
-        lessonSteps = {card:false, q1:false, q2:false};
+        window.CUR_LESSON_KEY = subject + '|' + idx;
+        var savedP = (window.LESSON_PROGRESS || {})[window.CUR_LESSON_KEY];
+        lessonSteps = savedP ? {card:!!savedP.card, q1:!!savedP.q1, q2:!!savedP.q2} : {card:false, q1:false, q2:false};
         var nums = ['(١)','(٢)'];
         var out = '';
         out += '<div class="progress-shell"><div class="progress-top"><b>تقدّمك في الدرس</b><span class="progress-pct" id="lesson-pct">٠٪</span></div><div class="bar"><i id="lesson-bar"></i></div><p style="margin:8px 0 0;font-size:.88rem;color:var(--ink-soft)">أكمل عناصر الدرس بالترتيب: الخريطة الذهنية، الشرح، بطاقة «اكشف الإجابة»، ثم سؤالي الفهم السريعين.</p></div>';
@@ -3263,6 +3268,8 @@
           out += '</ul><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button type="button" class="btn btn-emerald" onclick="go(\'exam\')">ابدأ امتحان الدرس</button><button type="button" class="btn btn-outline" onclick="openYear(window.YEAR_GRADE || \'g1\')">عودة إلى جدول الدروس</button></div></div>';
         }
         document.getElementById('lesson-full').innerHTML = out;
+        if(lessonSteps.card){ var fc0 = document.getElementById('flashcard'); if(fc0){ fc0.classList.add('open'); var fb0 = document.getElementById('fc-btn'); if(fb0) fb0.style.display = 'none'; } }
+        if(lessonSteps.card || lessonSteps.q1 || lessonSteps.q2) updateLessonProgress();
       }
 
       window.LESSON_CTX = {subject:'التوحيد', grade:'g1'};
@@ -3337,6 +3344,8 @@
       var lessonSteps = {card:false, q1:false, q2:false};
       function updateLessonProgress(){
         var done = (lessonSteps.card?1:0) + (lessonSteps.q1?1:0) + (lessonSteps.q2?1:0);
+        window.LESSON_PROGRESS = window.LESSON_PROGRESS || {};
+        if(window.CUR_LESSON_KEY) window.LESSON_PROGRESS[window.CUR_LESSON_KEY] = {card:lessonSteps.card, q1:lessonSteps.q1, q2:lessonSteps.q2};
         var pct = Math.round(done / 3 * 100);
         var arPct = String(pct).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; });
         document.getElementById('lesson-pct').textContent = arPct + '٪';
