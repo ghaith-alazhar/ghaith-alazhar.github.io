@@ -924,8 +924,14 @@
 
         <div class="sec-head"><h2>مكتبة الكتب — هدية مجانية</h2><span class="rule"></span></div>
         <div class="cta-band">
-          <p>الكتب الرسمية للمرحلتين الإعدادية والثانوية، كل كتاب لوحده بغلاف غيث — حمّل أي كتاب PDF مجانًا.</p>
+          <p>الكتب الرسمية للمرحلتين الإعدادية والثانوية كما هي من مصدرها الرسمي، كل كتاب لوحده — حمّل أي كتاب PDF مجانًا.</p>
           <button type="button" class="btn btn-gold" onclick="go('books')">افتح مكتبة الكتب (٣٥ كتابًا)</button>
+        </div>
+
+        <div class="sec-head"><h2>كتب غيث الخاصة</h2><span class="rule"></span></div>
+        <div class="cta-band">
+          <p>كتب من تأليف وتصميم غيث الأزهر ببصمتنا الخاصة: شرحنا الميسّر وخرائطنا الذهنية وملخصاتنا وأسئلتنا — قسم لوحده بيتبني كتاب ورا كتاب.</p>
+          <button type="button" class="btn btn-gold" onclick="go('gbooks')">افتح كتب غيث الخاصة</button>
         </div>
 
         <div class="sec-head"><h2>مُعَلِّمُك</h2><span class="rule"></span></div>
@@ -1615,7 +1621,8 @@
       <section class="screen" id="screen-books">
         <button type="button" class="crumb" onclick="go('home')">→ الرئيسية</button>
         <h2 class="page-title">مَكْتَبَةُ الْكُتُب</h2>
-        <p class="page-lead">الكتب الرسمية المقررة لكل المراحل، كل كتاب بغلاف غيث وشريط «هدية مجانية» — والتحميل مفتوح للجميع بلا حساب.</p>
+        <p class="page-lead">الكتب الرسمية المقررة لكل المراحل كما هي من مصدرها الرسمي — والتحميل مفتوح للجميع بلا حساب.</p>
+        <div style="margin:0 0 18px"><button type="button" class="btn btn-gold" onclick="go('gbooks')">كتب غيث الخاصة ببصمتنا — من هنا</button></div>
         <div class="lib-chips">
           <button type="button" class="chip sel" id="bchip-all" onclick="filterBooks('all',this)">الكل (٣٥)</button>
           <button type="button" class="chip" id="bchip-g1" onclick="filterBooks('g1',this)">الأول الإعدادي (٥)</button>
@@ -1837,6 +1844,22 @@
           <span class="book-gift">هدية مجانية</span>
           <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-sec/al-wajiz-mirath.pdf" download>تحميل PDF</a>
         </article>
+        </div>
+      </section>
+
+      <!-- ============ الشاشة: كتب غيث الخاصة ============ -->
+      <section class="screen" id="screen-gbooks">
+        <button type="button" class="crumb" onclick="go('home')">→ الرئيسية</button>
+        <h2 class="page-title">كُتُب غَيْث الْخَاصَّة</h2>
+        <p class="page-lead">كتب من تأليف وتصميم غيث الأزهر ببصمتنا الخاصة: شرح ميسّر بصياغتنا، وخرائط ذهنية، وملخصات، وأسئلة فهم — وفق منهج الأزهر الشريف، وتُضاف هنا كتابًا بعد كتاب فور اعتمادها.</p>
+        <div class="book-grid">
+          <article class="book-card">
+            <span class="gift">بصمة غيث</span>
+            <h3>أصول الدين — وحدة التوحيد</h3>
+            <p class="book-meta">الصف الأول الإعدادي • الترم الأول</p>
+            <p class="book-meta">أول كتاب من كتبنا الخاصة — بيتصمم الآن ويظهر هنا للتحميل فور اعتماده.</p>
+            <span class="btn btn-ghost" aria-disabled="true">قيد التصميم</span>
+          </article>
         </div>
       </section>
 
@@ -2349,7 +2372,7 @@
 
     <script>
       /* ===== التنقّل بين الشاشات ===== */
-      var SCREENS = ['home','library','books','index','year','lesson','exam','bot','owner'];
+      var SCREENS = ['home','library','books','gbooks','index','year','lesson','exam','bot','owner'];
       function go(id, anchor){
         SCREENS.forEach(function(s){
           document.getElementById('screen-' + s).classList.toggle('show', s === id);
