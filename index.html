@@ -4,7 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <meta name="theme-color" content="#12876A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="غيث الأزهر" />
     <title>غيث الأزهر — المنصة من الداخل</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -667,9 +675,102 @@
         html{scroll-behavior:auto}
         .bar i{transition:none}
       }
+
+      /* ===== قشرة التطبيق (PWA): شاشة بداية + تنقّل سفلي + بطاقة تثبيت ===== */
+      #app-splash{
+        position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+        background:radial-gradient(circle at 50% 28%,#17795F,#083F31 78%);color:#F7F3EA;text-align:center;padding:24px;
+        transition:opacity .55s ease,visibility .55s ease;
+        animation:splashFallback .6s ease 3.4s forwards;
+      }
+      #app-splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+      @keyframes splashFallback{to{opacity:0;visibility:hidden}}
+      #app-splash .sp-logo{
+        width:138px;height:138px;border-radius:50%;border:3px solid var(--gold);
+        box-shadow:0 18px 44px rgba(0,0,0,.4);background:#F7F3EA;object-fit:cover;
+      }
+      #app-splash .sp-name{font-family:"Amiri",serif;font-size:2.5rem;font-weight:700;line-height:1.3;color:#FFF;margin:0}
+      #app-splash .sp-tag{margin:0;color:var(--gold-soft);font-size:.98rem;font-weight:600}
+      #app-splash .sp-bar{width:150px;height:4px;border-radius:99px;background:rgba(247,243,234,.22);overflow:hidden;margin-top:10px}
+      #app-splash .sp-bar i{display:block;height:100%;width:40%;border-radius:99px;background:var(--gold);animation:spLoad 1.1s ease-in-out infinite alternate}
+      @keyframes spLoad{from{transform:translateX(120%)}to{transform:translateX(-220%)}}
+
+      .appnav{
+        position:fixed;bottom:0;left:0;right:0;z-index:70;display:none;
+        background:rgba(255,253,247,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+        border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(8,63,49,.13);
+        padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+      }
+      @media (prefers-color-scheme: dark){.appnav{background:rgba(16,38,31,.93)}}
+      .appnav button{
+        flex:1;background:transparent;border:0;color:var(--ink-soft);min-height:3.4rem;cursor:pointer;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+        font-size:.74rem;font-weight:700;font-family:inherit;border-radius:14px;padding:4px 2px;position:relative;
+      }
+      .appnav button svg{width:23px;height:23px}
+      .appnav button.active{color:var(--emerald)}
+      .appnav button.active::before{
+        content:"";position:absolute;top:-7px;width:26px;height:3px;border-radius:99px;background:var(--gold);
+      }
+      .appnav .appnav-bot{flex:0 0 68px;color:var(--emerald-deep)}
+      @media (prefers-color-scheme: dark){.appnav .appnav-bot{color:var(--gold-soft)}}
+      .appnav .bot-orb{
+        width:52px;height:52px;border-radius:50%;margin-top:-27px;
+        background:radial-gradient(circle at 50% 30%,#17795F,#083F31);
+        border:2.5px solid var(--gold);display:grid;place-items:center;
+        box-shadow:0 10px 22px rgba(8,63,49,.35);
+      }
+      @media (max-width:860px){
+        .appnav{display:flex}
+        body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+        #fw-toggle{bottom:calc(92px + env(safe-area-inset-bottom))}
+        #fw-summon{bottom:calc(146px + env(safe-area-inset-bottom))}
+      }
+      html.is-standalone .appnav{display:flex}
+      html.is-standalone body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+      html.is-standalone #fw-toggle{bottom:calc(92px + env(safe-area-inset-bottom))}
+      html.is-standalone #fw-summon{bottom:calc(146px + env(safe-area-inset-bottom))}
+      html.is-standalone .topbar{padding-top:env(safe-area-inset-top)}
+
+      #install-card{
+        position:fixed;z-index:80;inset-inline-start:16px;bottom:calc(92px + env(safe-area-inset-bottom));
+        width:min(348px,calc(100vw - 32px));background:var(--card);color:var(--ink);
+        border:1.5px solid var(--gold);border-radius:18px;box-shadow:0 18px 44px rgba(8,63,49,.28);
+        padding:16px;display:none;gap:12px;align-items:flex-start;
+      }
+      #install-card.show{display:flex}
+      @media (min-width:861px){html:not(.is-standalone) #install-card{bottom:22px}}
+      #install-card img{width:52px;height:52px;border-radius:14px;flex:none;border:1px solid var(--line)}
+      #install-card h3{margin:0 0 2px;font-size:1.02rem;color:var(--emerald-deep)}
+      @media (prefers-color-scheme: dark){#install-card h3{color:#FFF}}
+      #install-card p{margin:0;font-size:.86rem;color:var(--ink-soft);line-height:1.65}
+      #install-card .ic-actions{margin-top:10px;display:flex;gap:8px}
+      #install-card .ios-steps{display:none}
+      #install-card.ios .ios-steps{display:block}
+      #install-card.ios .ic-actions{display:none}
+      #install-close{
+        position:absolute;top:8px;inset-inline-end:8px;width:30px;height:30px;min-height:0;border-radius:50%;
+        border:1px solid var(--line);background:transparent;color:var(--ink-soft);line-height:1;cursor:pointer;
+      }
+
+      /* لمسة تجميلية موحّدة لبطاقات المكتبة */
+      .lib-card{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+      .lib-card:hover{box-shadow:0 12px 28px rgba(8,63,49,.13);transform:translateY(-2px)}
+      @media (prefers-reduced-motion: reduce){
+        #app-splash{animation:none}
+        #app-splash .sp-bar i{animation:none}
+        .lib-card{transition:none}
+      }
     </style>
   </head>
   <body>
+    <!-- شاشة بداية التطبيق -->
+    <div id="app-splash" aria-hidden="true">
+      <img class="sp-logo" src="icon-512.png" alt="" />
+      <p class="sp-name">غَيْثُ الْأَزْهَر</p>
+      <p class="sp-tag">شَرْحُ الْمَوَادِّ الشَّرْعِيَّةِ الْأَزْهَرِيَّةِ</p>
+      <div class="sp-bar"><i></i></div>
+    </div>
 
     <!-- ===== الترويسة ===== -->
     <header class="topbar">
@@ -736,10 +837,10 @@
         </div>
 
         <div class="stat-grid" style="margin:26px 0 4px">
-          <div class="stat"><div class="n">٧١</div><div class="t">درسًا مفرّغًا وموثّقًا في مكتبة الدروس</div></div>
+          <div class="stat"><div class="n">٨٤</div><div class="t">درسًا مفرّغًا وموثّقًا في مكتبة الدروس</div></div>
           <div class="stat"><div class="n">٢٥٠</div><div class="t">فيديو شرح مفهرسًا في قوائم المصادر</div></div>
           <div class="stat"><div class="n">٣٦</div><div class="t">كتابًا رسميًا مقررًا بمكتبة غيث</div></div>
-          <div class="stat"><div class="n">٩٢٬٤٧٠</div><div class="t">كلمة مفرّغة من شروح المعلّمين</div></div>
+          <div class="stat"><div class="n">١٤٤٬٢١٢</div><div class="t">كلمة مفرّغة من شروح المعلّمين</div></div>
         </div>
         <div style="text-align:center;margin:14px 0 2px">
           <button type="button" class="btn btn-emerald" onclick="go('library')">افتح مكتبة الدروس المفرّغة</button>
@@ -828,24 +929,24 @@
         <p class="lib-hint">اضغط «شاهد الشرح» في أي بطاقة لفتح فيديو الدرس.</p>
 
         <div class="stat-grid" style="margin-bottom:20px">
-          <div class="stat"><div class="n">٧١</div><div class="t">درسًا مفرّغًا حتى الآن</div></div>
+          <div class="stat"><div class="n">٨٤</div><div class="t">درسًا مفرّغًا حتى الآن</div></div>
           <div class="stat"><div class="n">٣٣</div><div class="t">درسًا — الصف الأول الإعدادي</div></div>
-          <div class="stat"><div class="n">١٨</div><div class="t">درسًا — الصف الثاني الإعدادي</div></div>
+          <div class="stat"><div class="n">٢٥</div><div class="t">درسًا — الصف الثاني الإعدادي</div></div>
           <div class="stat"><div class="n">١٩</div><div class="t">دروس — الصف الثالث الإعدادي</div>
-          <div class="stat"><div class="n">١</div><div class="t">درس — الصف الأول الثانوي</div></div></div>
-          <div class="stat"><div class="n">٩٢٬٤٧٠</div><div class="t">كلمة مفرّغة وموثّقة</div></div>
+          <div class="stat"><div class="n">٧</div><div class="t">درس — الصف الأول الثانوي</div></div></div>
+          <div class="stat"><div class="n">١٤٤٬٢١٢</div><div class="t">كلمة مفرّغة وموثّقة</div></div>
         </div>
 
         <div class="chips" id="lib-filters" role="group" aria-label="تصفية حسب الصف" style="margin-bottom:18px">
-          <button type="button" class="chip sel" onclick="filterLibrary('all',this)">الكل (٧١)</button>
+          <button type="button" class="chip sel" onclick="filterLibrary('all',this)">الكل (٨٤)</button>
           <button type="button" class="chip" onclick="filterLibrary('g1',this)">الأول الإعدادي (٣٣)</button>
-          <button type="button" class="chip" onclick="filterLibrary('g2',this)">الثاني الإعدادي (١٨)</button>
+          <button type="button" class="chip" onclick="filterLibrary('g2',this)">الثاني الإعدادي (٢٥)</button>
           <button type="button" class="chip" onclick="filterLibrary('g3',this)">الثالث الإعدادي (١٩)</button>
-          <button type="button" class="chip" onclick="filterLibrary('s1',this)">الأول الثانوي (١)</button>
+          <button type="button" class="chip" onclick="filterLibrary('s1',this)">الأول الثانوي (٧)</button>
           <button type="button" class="chip" onclick="filterLibrary('s2',this)">الثاني الثانوي (٠)</button>
           <button type="button" class="chip" onclick="filterLibrary('s3',this)">الثالث الثانوي (٠)</button>
         </div>
-        <p class="lib-count">يظهر الآن: <b id="lib-shown">٧١</b> درسًا من أصل ٧١</p>
+        <p class="lib-count">يظهر الآن: <b id="lib-shown">٨٤</b> درسًا من أصل ٨٤</p>
         <p class="lib-empty" id="lib-empty" style="display:none">لا دروس مفرّغة بعد لهذا الصف — التفريغ جارٍ تباعًا ضمن أسبوع جمع البيانات، وستظهر الدروس هنا فور اكتمالها وتوثيقها.</p>
 
         <div class="lib-grid" id="lib-grid">
@@ -1206,6 +1307,55 @@
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=OUZovjTYgeE" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+        <article class="lib-card" data-grade="g2">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#14666B">الفقه الشافعي</span></div>
+          <h3 class="lib-title">الدرس الأول — الهبة</h3>
+          <p class="lib-meta">الصف الثاني الإعدادي • الترم الثاني • ١٬٩٧٠ كلمة مفرّغة</p>
+          
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=EOZ0uSr4Chg" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+        <article class="lib-card" data-grade="g2">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#14666B">الفقه الشافعي</span></div>
+          <h3 class="lib-title">درس الوصية والإيصاء</h3>
+          <p class="lib-meta">الصف الثاني الإعدادي • الترم الثاني • ٢٬٦٨٦ كلمة مفرّغة</p>
+          
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=mF63uiLZshw" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+        <article class="lib-card" data-grade="g2">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#14666B">الفقه الشافعي</span></div>
+          <h3 class="lib-title">درس الوديعة</h3>
+          <p class="lib-meta">الصف الثاني الإعدادي • الترم الثاني • ١٬٥١٨ كلمة مفرّغة</p>
+          
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=GUYNLQn_Ec8" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+        <article class="lib-card" data-grade="g2">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#14666B">الفقه الشافعي</span></div>
+          <h3 class="lib-title">درس الخطبة</h3>
+          <p class="lib-meta">الصف الثاني الإعدادي • الترم الثاني • ٢٬٧٧٢ كلمة مفرّغة</p>
+          
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=XTxWcZvgn8g" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+        <article class="lib-card" data-grade="g2">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#14666B">الفقه الشافعي</span></div>
+          <h3 class="lib-title">درس النكاح</h3>
+          <p class="lib-meta">الصف الثاني الإعدادي • الترم الثاني • ٢٬٧٥٦ كلمة مفرّغة</p>
+          
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=baUZ5VdNCbo" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+        <article class="lib-card" data-grade="g2">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#14666B">الفقه الشافعي</span></div>
+          <h3 class="lib-title">فصل في المحرمات من النساء</h3>
+          <p class="lib-meta">الصف الثاني الإعدادي • الترم الثاني • ٢٬١٧٠ كلمة مفرّغة</p>
+          
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=RCXsX2tKWa4" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+        <article class="lib-card" data-grade="g2">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#14666B">الفقه الشافعي</span></div>
+          <h3 class="lib-title">درس الوليمة والخلع</h3>
+          <p class="lib-meta">الصف الثاني الإعدادي • الترم الثاني • ٢٬١٩٢ كلمة مفرّغة</p>
+          
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=hris-eTM3M8" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
         <article class="lib-card" data-grade="g3">
           <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد (أصول الدين)</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">الدرس الأول — سؤال القبر</h3>
@@ -1346,6 +1496,54 @@
 
           <p class="lib-note">وُجد هذا الفيديو مصنّفًا خطأً في قائمة الصف الثالث الإعدادي، ومكانه الصحيح هنا في الصف الأول الثانوي (أدبي)؛ والترم غير مؤكد من المصدر.</p>
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=sVeje1JaDPY" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+        <article class="lib-card" data-grade="s1">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span></div>
+          <h3 class="lib-title">سورة النبأ كاملة</h3>
+          <p class="lib-meta">الصف الأول الثانوي (بكالوريا أزهرية) • ٧٬٥٤٧ كلمة مفرّغة</p>
+          
+          <p class="lib-note">الترم غير مؤكد من المصدر — لم يصرّح به المعلّم داخل الدرس، كما هو موثّق في سجل التفريغ.</p>
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=G3kpi86Od5k" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+        <article class="lib-card" data-grade="s1">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#8C4A2F">الفقه الحنفي</span></div>
+          <h3 class="lib-title">المحاضرة الثالثة — الاستنجاء والأوقات المكروهة</h3>
+          <p class="lib-meta">الصف الأول الثانوي (بكالوريا أزهرية) • ٣٬٧٨٢ كلمة مفرّغة</p>
+          
+          <p class="lib-note">الترم غير مؤكد من المصدر — لم يصرّح به المعلّم داخل الدرس، كما هو موثّق في سجل التفريغ.</p>
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=nl0CQJTkphE" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+        <article class="lib-card" data-grade="s1">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#14666B">الفقه الشافعي</span></div>
+          <h3 class="lib-title">نواقض الوضوء</h3>
+          <p class="lib-meta">الصف الأول الثانوي (بكالوريا أزهرية) • ٥٬٣٧٦ كلمة مفرّغة</p>
+          
+          <p class="lib-note">الترم غير مؤكد من المصدر — لم يصرّح به المعلّم داخل الدرس، كما هو موثّق في سجل التفريغ.</p>
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=LblVcvfK74A" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+        <article class="lib-card" data-grade="s1">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#6E7B26">مصطلح الحديث</span></div>
+          <h3 class="lib-title">مصطلح الحديث بالكامل</h3>
+          <p class="lib-meta">الصف الأول الثانوي (بكالوريا أزهرية) • ٨٬١٨٧ كلمة مفرّغة</p>
+          
+          <p class="lib-note">الترم غير مؤكد من المصدر — لم يصرّح به المعلّم داخل الدرس، كما هو موثّق في سجل التفريغ.</p>
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=bLSTaIZCibg" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+        <article class="lib-card" data-grade="s1">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد</span></div>
+          <h3 class="lib-title">النظر ومسالكه</h3>
+          <p class="lib-meta">الصف الأول الثانوي (بكالوريا أزهرية) • ٦٬٥٩٦ كلمة مفرّغة</p>
+          
+          <p class="lib-note">الترم غير مؤكد من المصدر — لم يصرّح به المعلّم داخل الدرس، كما هو موثّق في سجل التفريغ.</p>
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=_wpHULOmSe0" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+        <article class="lib-card" data-grade="s1">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#33526B">علوم القرآن</span></div>
+          <h3 class="lib-title">علوم القرآن بالكامل</h3>
+          <p class="lib-meta">الصف الأول الثانوي (بكالوريا أزهرية) • ٤٬١٩٠ كلمة مفرّغة</p>
+          
+          <p class="lib-note">الترم غير مؤكد من المصدر — لم يصرّح به المعلّم داخل الدرس، كما هو موثّق في سجل التفريغ.</p>
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=J7bNnc9dCWM" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         </div>
       </section>
@@ -2539,6 +2737,105 @@
       function flipToggle(btn){
         btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
       }
+    </script>
+
+    <!-- ===== تنقّل التطبيق السفلي (يظهر على الجوال وفي وضع التطبيق المثبّت) ===== -->
+    <nav class="appnav" aria-label="تنقّل التطبيق">
+      <button type="button" data-nav="home" class="active" onclick="go('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+        الرئيسية
+      </button>
+      <button type="button" data-nav="library" onclick="go('library')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+        الدروس
+      </button>
+      <button type="button" class="appnav-bot" onclick="appBotTap()" aria-label="استدعاء بوت غيث">
+        <span class="bot-orb">
+          <svg viewBox="0 0 48 48" width="30" height="30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="24" y1="10" x2="24" y2="5" stroke="#C9A227" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="4" r="2.6" fill="#C9A227"/><rect x="7" y="10" width="34" height="28" rx="11" fill="#F7F3EA"/><circle cx="18" cy="22" r="2.6" fill="#083F31"/><circle cx="30" cy="22" r="2.6" fill="#083F31"/><path d="M19 29q5 4 10 0" stroke="#083F31" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+        </span>
+        البوت
+      </button>
+      <button type="button" data-nav="owner" onclick="go('owner')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+        حسابي
+      </button>
+    </nav>
+
+    <!-- ===== بطاقة تثبيت التطبيق ===== -->
+    <div id="install-card" role="dialog" aria-label="تثبيت تطبيق غيث الأزهر">
+      <button type="button" id="install-close" aria-label="إغلاق بطاقة التثبيت">✕</button>
+      <img src="icon-192.png" alt="" />
+      <div>
+        <h3>ثبّت تطبيق غيث الأزهر</h3>
+        <p>افتح المنصة كتطبيق كامل من شاشتك الرئيسية، وادخل دروسك حتى دون اتصال.</p>
+        <p class="ios-steps">من متصفح سفاري: اضغط زر «مشاركة» أسفل الشاشة، ثم اختر «إضافة إلى الشاشة الرئيسية».</p>
+        <div class="ic-actions">
+          <button type="button" class="btn btn-gold btn-sm" id="install-btn">ثبّت التطبيق</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* ===== قشرة التطبيق: شاشة البداية + Service Worker + التثبيت + زر البوت ===== */
+      (function(){
+        var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        if(standalone) document.documentElement.classList.add('is-standalone');
+
+        function hideSplash(){
+          var sp = document.getElementById('app-splash');
+          if(!sp || sp.classList.contains('hide')) return;
+          sp.classList.add('hide');
+          setTimeout(function(){ sp.style.display = 'none'; }, 650);
+        }
+        window.addEventListener('load', function(){ setTimeout(hideSplash, 450); });
+        setTimeout(hideSplash, 3200);
+
+        if('serviceWorker' in navigator){
+          window.addEventListener('load', function(){
+            navigator.serviceWorker.register('sw.js').catch(function(){});
+          });
+        }
+
+        window.appBotTap = function(){
+          var layer = document.getElementById('fw-layer');
+          var summon = document.getElementById('fw-summon');
+          if(layer && layer.style.display === 'none' && summon){ summon.click(); return; }
+          if(typeof fwBotTap === 'function') fwBotTap();
+        };
+
+        var card = document.getElementById('install-card');
+        if(!card) return;
+        var deferred = null;
+        var dismissed = false;
+        try{ dismissed = !!sessionStorage.getItem('ghaith-install-dismissed'); }catch(e){}
+        var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+        function showCard(){ if(!standalone && !dismissed) card.classList.add('show'); }
+        window.addEventListener('beforeinstallprompt', function(e){
+          e.preventDefault();
+          deferred = e;
+          showCard();
+        });
+        if(isIOS && !standalone){
+          card.classList.add('ios');
+          setTimeout(showCard, 2600);
+        }
+        var btn = document.getElementById('install-btn');
+        if(btn){
+          btn.addEventListener('click', function(){
+            if(!deferred){ card.classList.remove('show'); return; }
+            deferred.prompt();
+            deferred.userChoice.then(function(){ deferred = null; card.classList.remove('show'); });
+          });
+        }
+        var closeBtn = document.getElementById('install-close');
+        if(closeBtn){
+          closeBtn.addEventListener('click', function(){
+            card.classList.remove('show');
+            try{ sessionStorage.setItem('ghaith-install-dismissed', '1'); }catch(e){}
+          });
+        }
+        window.addEventListener('appinstalled', function(){ card.classList.remove('show'); });
+      })();
     </script>
   </body>
 </html>
