@@ -1583,10 +1583,11 @@
 
       <!-- ============ الشاشة ٣: الدرس التفاعلي ============ -->
       <section class="screen" id="screen-lesson">
-        <p class="crumb">الصف الأول الإعدادي ← التوحيد ← <b>الدرس الأول</b></p>
-        <h2 class="page-title">مبادئ علم التوحيد</h2>
-        <p class="page-lead">الدرس الأول في مادة التوحيد — الترم الأول. قبل أن نبدأ في العقائد نفسها، نتعرّف على العلم نفسه: حدُّه وموضوعه وحكمه وفضله.</p>
+        <p class="crumb" id="lesson-crumb">الصف الأول الإعدادي ← التوحيد ← <b>الدرس الأول</b></p>
+        <h2 class="page-title" id="lesson-title">مبادئ علم التوحيد</h2>
+        <p class="page-lead" id="lesson-lead">الدرس الأول في مادة التوحيد — الترم الأول. قبل أن نبدأ في العقائد نفسها، نتعرّف على العلم نفسه: حدُّه وموضوعه وحكمه وفضله.</p>
 
+<div id="lesson-full">
         <div class="progress-shell">
           <div class="progress-top">
             <b>تقدّمك في الدرس</b>
@@ -1672,6 +1673,14 @@
             <button type="button" class="btn btn-emerald" onclick="go('exam')">ابدأ امتحان الدرس</button>
             <button type="button" class="btn btn-outline" onclick="go('year')">عودة إلى جدول الدروس</button>
           </div>
+        </div>
+</div>
+        <div class="block" id="lesson-pending" style="display:none">
+          <h3 id="lp-title">الدرس</h3>
+          <p id="lp-sub" style="color:var(--ink-soft)"></p>
+          <p>الشرح التفاعلي لهذا الدرس (الخريطة الذهنية وبطاقات المراجعة والأسئلة) يُبنى الآن من التفريغ الموثّق لشرح المعلّم ومطابقته على الكتاب الرسمي، وسيظهر هنا فور اعتماده — لا نعرض شرحًا غير موثّق.</p>
+          <p>وحتى يكتمل، تقدر تشاهد شرح الدرس المصوّر من مكتبة الدروس المفرّغة:</p>
+          <button type="button" class="btn btn-emerald" onclick="go('library')">افتح مكتبة الدروس</button>
         </div>
       </section>
 
@@ -2188,6 +2197,22 @@
             + '</div></div>';
         });
         list.innerHTML = html;
+      }
+      function openLesson(subject, idx, anchor){
+        var l = (LESSONS[subject] || [])[idx];
+        if(!l) return;
+        var built = (subject === 'التوحيد' && idx === 0);
+        document.getElementById('lesson-crumb').innerHTML = 'الصف الأول الإعدادي ← ' + subject + ' ← <b>' + l.t + '</b>';
+        document.getElementById('lesson-title').textContent = l.t;
+        document.getElementById('lesson-lead').textContent = l.s + ' — مادة ' + subject + '، الصف الأول الإعدادي، الترم الأول.';
+        document.getElementById('lesson-full').style.display = built ? '' : 'none';
+        var p = document.getElementById('lesson-pending');
+        p.style.display = built ? 'none' : '';
+        if(!built){
+          document.getElementById('lp-title').textContent = l.t;
+          document.getElementById('lp-sub').textContent = l.s;
+        }
+        go('lesson', built ? anchor : null);
       }
       function pickSubject(btn, subject){
         document.querySelectorAll('.subject').forEach(function(b){ b.classList.remove('sel'); });
