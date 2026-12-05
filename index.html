@@ -817,6 +817,7 @@
           <button type="button" data-nav="bot" onclick="go('bot')">بوت الطالب</button>
           <button type="button" data-nav="owner" class="owner" onclick="go('owner')">دخول المالك</button>
           <button type="button" class="cm-open" onclick="go('index')" title="فهرس المواد والمواضيع">الفهرس</button>
+          <button type="button" class="cm-open" id="install-pill" style="display:none" onclick="installApp()">تثبيت التطبيق</button>
           <button type="button" class="cm-open" onclick="go('books')" title="مكتبة الكتب الرسمية">مكتبة الكتب</button>
           <button type="button" class="cm-open" onclick="cmOpen()" aria-haspopup="dialog" title="رفع وتنزيل محتوى المنصة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V8m0 0L3.8 11.2M7 8l3.2 3.2M17 4v12m0 0l3.2-3.2M17 16l-3.2-3.2"/></svg> إدارة المحتوى</button>
         </nav>
@@ -2510,7 +2511,25 @@
             if(it.t.indexOf(list[k].t) !== -1 || list[k].t.indexOf(it.t) !== -1){ openLesson(it.subj, k); return; }
           }
         }
-        window.LESSON_CTX = {subject: it.subj, grade: it.g};
+  
+      window.__installPrompt = null;
+      window.addEventListener('beforeinstallprompt', function(e){
+        e.preventDefault();
+        window.__installPrompt = e;
+        var b = document.getElementById('install-pill');
+        if(b) b.style.display = '';
+      });
+      function installApp(){
+        var p = window.__installPrompt;
+        if(!p) return;
+        p.prompt();
+        if(p.userChoice && p.userChoice.then) p.userChoice.then(function(){ window.__installPrompt = null; var b = document.getElementById('install-pill'); if(b) b.style.display = 'none'; });
+      }
+      window.addEventListener('appinstalled', function(){
+        var b = document.getElementById('install-pill');
+        if(b) b.style.display = 'none';
+      });
+      window.LESSON_CTX = {subject: it.subj, grade: it.g};
         document.getElementById('lesson-crumb').innerHTML = (GRADE_NAMES[it.g] || '') + ' ← ' + it.subj + ' ← <b>' + it.t + '</b>';
         document.getElementById('lesson-title').textContent = it.t;
         document.getElementById('lesson-lead').textContent = 'مادة ' + it.subj + ' — ' + (GRADE_NAMES[it.g] || '') + '. درس مفرّغ وموثّق في مكتبة غيث.';
