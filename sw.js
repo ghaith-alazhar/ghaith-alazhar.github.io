@@ -1,6 +1,6 @@
 /* غيث الأزهر — Service Worker
    Cache-first لقشرة التطبيق والأصول المحلية، مع بديل أوفلاين للتنقّل. */
-var CACHE = 'ghaith-app-v6-20261205';
+var CACHE = 'ghaith-app-v9-20261205';
 var SHELL = [
   './',
   './index.html',
@@ -42,6 +42,21 @@ self.addEventListener('fetch', function (event) {
   var url = new URL(req.url);
 
   if (url.origin === self.location.origin) {
+    /* تنقّل الصفحات: الشبكة أولًا — الموقع والتطبيق نسخة واحدة محدثة دائمًا */
+    if (req.mode === 'navigate') {
+      event.respondWith(
+        fetch(req).then(function (res) {
+          if (res && res.ok) {
+            var copy = res.clone();
+            caches.open(CACHE).then(function (cache) { cache.put('./index.html', copy); });
+          }
+          return res;
+        }).catch(function () {
+          return caches.match('./index.html');
+        })
+      );
+      return;
+    }
     /* الأصول المحلية: الكاش أولًا، ثم الشبكة مع تحديث الكاش */
     event.respondWith(
       caches.match(req, { ignoreSearch: true }).then(function (cached) {

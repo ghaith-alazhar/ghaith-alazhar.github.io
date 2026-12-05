@@ -253,6 +253,15 @@
       .lesson-list{display:flex;flex-direction:column;gap:12px;margin-top:18px}
       #soon-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#073B2C;color:#fff;padding:11px 22px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.3s;z-index:300;max-width:92vw;text-align:center}
       #soon-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+      .books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:10px}
+      .book-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+      .book-cover{width:150px;border-radius:8px;box-shadow:0 6px 18px rgba(7,59,44,.18)}
+      .book-title{font-size:1.05rem;font-weight:800}
+      .book-meta{color:var(--ink-soft);font-size:.85rem}
+      .book-gift{background:var(--gold);color:#073B2C;font-weight:800;font-size:.8rem;border-radius:999px;padding:3px 14px}
+      .book-dl{margin-top:auto;width:100%}
+      .cta-band{background:linear-gradient(135deg,#0B4A38,#12876A);color:#fff;border-radius:18px;padding:22px;text-align:center;display:grid;gap:12px;justify-items:center}
+      .cta-band p{font-size:1.02rem;line-height:1.8}
       .years-strip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
       .ys-label{font-weight:800;color:var(--emerald)}
       .ys-btn{border:1.5px solid var(--emerald);background:transparent;color:var(--emerald);border-radius:999px;padding:5px 14px;font-weight:700;font-size:.9rem}
@@ -797,6 +806,7 @@
           <button type="button" data-nav="exam" onclick="go('exam')">الامتحان</button>
           <button type="button" data-nav="bot" onclick="go('bot')">بوت الطالب</button>
           <button type="button" data-nav="owner" class="owner" onclick="go('owner')">دخول المالك</button>
+          <button type="button" class="cm-open" onclick="go('books')" title="مكتبة الكتب الرسمية">مكتبة الكتب</button>
           <button type="button" class="cm-open" onclick="cmOpen()" aria-haspopup="dialog" title="رفع وتنزيل محتوى المنصة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V8m0 0L3.8 11.2M7 8l3.2 3.2M17 4v12m0 0l3.2-3.2M17 16l-3.2-3.2"/></svg> إدارة المحتوى</button>
         </nav>
       </div>
@@ -901,6 +911,12 @@
             <span class="badge-soon">تُفتح تباعًا</span>
             <span class="y-go">افتح السنة ←</span>
           </button>
+        </div>
+
+        <div class="sec-head"><h2>مكتبة الكتب — هدية مجانية</h2><span class="rule"></span></div>
+        <div class="cta-band">
+          <p>الكتب الرسمية للمرحلتين الإعدادية والثانوية، كل كتاب لوحده بغلاف غيث — حمّل أي كتاب PDF مجانًا.</p>
+          <button type="button" class="btn btn-gold" onclick="go('books')">افتح مكتبة الكتب (٣٥ كتابًا)</button>
         </div>
 
         <div class="sec-head"><h2>مُعَلِّمُك</h2><span class="rule"></span></div>
@@ -1554,6 +1570,269 @@
       </section>
 
       <!-- ============ الشاشة ٢: صفحة السنة ============ -->
+      <section class="screen" id="screen-books">
+        <button type="button" class="crumb" onclick="go('home')">→ الرئيسية</button>
+        <h2 class="page-title">مَكْتَبَةُ الْكُتُب</h2>
+        <p class="page-lead">الكتب الرسمية المقررة لكل المراحل، كل كتاب بغلاف غيث وشريط «هدية مجانية» — والتحميل مفتوح للجميع بلا حساب.</p>
+        <div class="lib-chips">
+          <button type="button" class="chip sel" id="bchip-all" onclick="filterBooks('all',this)">الكل (٣٥)</button>
+          <button type="button" class="chip" id="bchip-g1" onclick="filterBooks('g1',this)">الأول الإعدادي (٥)</button>
+          <button type="button" class="chip" id="bchip-g2" onclick="filterBooks('g2',this)">الثاني الإعدادي (٤)</button>
+          <button type="button" class="chip" id="bchip-g3" onclick="filterBooks('g3',this)">الثالث الإعدادي (٥)</button>
+          <button type="button" class="chip" id="bchip-s1" onclick="filterBooks('s1',this)">الأول الثانوي (٧)</button>
+          <button type="button" class="chip" id="bchip-s2" onclick="filterBooks('s2',this)">الثاني الثانوي (٧)</button>
+          <button type="button" class="chip" id="bchip-s3" onclick="filterBooks('s3',this)">الثالث الثانوي (٧)</button>
+        </div>
+        <p class="lib-count" id="books-count">يظهر الآن: ٣٥ كتابًا</p>
+        <div class="books-grid">
+        <article class="book-card" data-grade="g1">
+          <img class="book-cover" src="assets/covers/grade-1-prep-usul-al-din.webp" alt="غلاف كتاب أصول الدين" loading="lazy">
+          <h3 class="book-title">أصول الدين</h3>
+          <p class="book-meta">الصف الأول الإعدادي • ١٩١ صفحة • ٧.٦ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-1-prep/usul-al-din.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g1">
+          <img class="book-cover" src="assets/covers/grade-1-prep-fiqh-hanafi.webp" alt="غلاف كتاب الفقه الحنفي" loading="lazy">
+          <h3 class="book-title">الفقه الحنفي</h3>
+          <p class="book-meta">الصف الأول الإعدادي • ١٥٦ صفحة • ٣.٨ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-1-prep/fiqh-hanafi.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g1">
+          <img class="book-cover" src="assets/covers/grade-1-prep-fiqh-shafii.webp" alt="غلاف كتاب الفقه الشافعي" loading="lazy">
+          <h3 class="book-title">الفقه الشافعي</h3>
+          <p class="book-meta">الصف الأول الإعدادي • ١٢٤ صفحة • ١.٨ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-1-prep/fiqh-shafii.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g1">
+          <img class="book-cover" src="assets/covers/grade-1-prep-fiqh-maliki.webp" alt="غلاف كتاب الفقه المالكي" loading="lazy">
+          <h3 class="book-title">الفقه المالكي</h3>
+          <p class="book-meta">الصف الأول الإعدادي • ١١٠ صفحة • ١.٥ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-1-prep/fiqh-maliki.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g1">
+          <img class="book-cover" src="assets/covers/grade-1-prep-tajweed-bughyat-al-talibin.webp" alt="غلاف كتاب بغية الطالبين — التجويد" loading="lazy">
+          <h3 class="book-title">بغية الطالبين — التجويد</h3>
+          <p class="book-meta">المرحلة الإعدادية • ١٥٧ صفحة • ٥١.٦ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://github.com/ghaith-alazhar/ghaith-alazhar.github.io/releases/download/books-v1/tajweed-bughyat-al-talibin.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g2">
+          <img class="book-cover" src="assets/covers/grade-2-prep-usul-al-din.webp" alt="غلاف كتاب أصول الدين" loading="lazy">
+          <h3 class="book-title">أصول الدين</h3>
+          <p class="book-meta">الصف الثاني الإعدادي • ٢٠٠ صفحة • ٦.٩ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-2-prep/usul-al-din.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g2">
+          <img class="book-cover" src="assets/covers/grade-2-prep-fiqh-hanafi.webp" alt="غلاف كتاب الفقه الحنفي" loading="lazy">
+          <h3 class="book-title">الفقه الحنفي</h3>
+          <p class="book-meta">الصف الثاني الإعدادي • ١٤٤ صفحة • ١.٧ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-2-prep/fiqh-hanafi.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g2">
+          <img class="book-cover" src="assets/covers/grade-2-prep-fiqh-shafii.webp" alt="غلاف كتاب الفقه الشافعي" loading="lazy">
+          <h3 class="book-title">الفقه الشافعي</h3>
+          <p class="book-meta">الصف الثاني الإعدادي • ١٢٨ صفحة • ١.٦ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-2-prep/fiqh-shafii.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g2">
+          <img class="book-cover" src="assets/covers/grade-2-prep-fiqh-maliki.webp" alt="غلاف كتاب الفقه المالكي" loading="lazy">
+          <h3 class="book-title">الفقه المالكي</h3>
+          <p class="book-meta">الصف الثاني الإعدادي • ٨٥ صفحة • ١.٧ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-2-prep/fiqh-maliki.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g3">
+          <img class="book-cover" src="assets/covers/grade-3-prep-usul-al-din.webp" alt="غلاف كتاب أصول الدين" loading="lazy">
+          <h3 class="book-title">أصول الدين</h3>
+          <p class="book-meta">الصف الثالث الإعدادي • ٢٠٢ صفحة • ٧.٩ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-prep/usul-al-din.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g3">
+          <img class="book-cover" src="assets/covers/grade-3-prep-fiqh-hanafi.webp" alt="غلاف كتاب الفقه الحنفي" loading="lazy">
+          <h3 class="book-title">الفقه الحنفي</h3>
+          <p class="book-meta">الصف الثالث الإعدادي • ١٩٢ صفحة • ١.٦ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-prep/fiqh-hanafi.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g3">
+          <img class="book-cover" src="assets/covers/grade-3-prep-fiqh-shafii.webp" alt="غلاف كتاب الفقه الشافعي" loading="lazy">
+          <h3 class="book-title">الفقه الشافعي</h3>
+          <p class="book-meta">الصف الثالث الإعدادي • ١٧٢ صفحة • ٢.١ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-prep/fiqh-shafii.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g3">
+          <img class="book-cover" src="assets/covers/grade-3-prep-fiqh-maliki.webp" alt="غلاف كتاب الفقه المالكي" loading="lazy">
+          <h3 class="book-title">الفقه المالكي</h3>
+          <p class="book-meta">الصف الثالث الإعدادي • ١٥٨ صفحة • ١.٩ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-prep/fiqh-maliki.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="g3">
+          <img class="book-cover" src="assets/covers/grade-3-prep-islamic-culture.webp" alt="غلاف كتاب الثقافة الإسلامية" loading="lazy">
+          <h3 class="book-title">الثقافة الإسلامية</h3>
+          <p class="book-meta">الصف الثالث الإعدادي • ١١٨ صفحة • ٣.٠ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-prep/islamic-culture.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s1">
+          <img class="book-cover" src="assets/covers/grade-1-sec-tawhid.webp" alt="غلاف كتاب التوحيد" loading="lazy">
+          <h3 class="book-title">التوحيد</h3>
+          <p class="book-meta">الصف الأول الثانوي • ١٥٢ صفحة • ٢.٠ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-1-sec/tawhid.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s1">
+          <img class="book-cover" src="assets/covers/grade-1-sec-hadith.webp" alt="غلاف كتاب الحديث وعلومه" loading="lazy">
+          <h3 class="book-title">الحديث وعلومه</h3>
+          <p class="book-meta">الصف الأول الثانوي • ١٦٨ صفحة • ١.٨ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-1-sec/hadith.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s1">
+          <img class="book-cover" src="assets/covers/grade-1-sec-tafsir-nasafi.webp" alt="غلاف كتاب تيسير تفسير النسفي" loading="lazy">
+          <h3 class="book-title">تيسير تفسير النسفي</h3>
+          <p class="book-meta">الصف الأول الثانوي • ٢٢٦ صفحة • ٥.٥ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-1-sec/tafsir-nasafi.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s1">
+          <img class="book-cover" src="assets/covers/grade-1-sec-fiqh-hanafi.webp" alt="غلاف كتاب الفقه الحنفي" loading="lazy">
+          <h3 class="book-title">الفقه الحنفي</h3>
+          <p class="book-meta">الصف الأول الثانوي • ٣٦٧ صفحة • ٣.٧ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-1-sec/fiqh-hanafi.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s1">
+          <img class="book-cover" src="assets/covers/grade-1-sec-fiqh-shafii.webp" alt="غلاف كتاب الفقه الشافعي" loading="lazy">
+          <h3 class="book-title">الفقه الشافعي</h3>
+          <p class="book-meta">الصف الأول الثانوي • ٢٩٢ صفحة • ٣.١ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-1-sec/fiqh-shafii.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s1">
+          <img class="book-cover" src="assets/covers/grade-1-sec-fiqh-maliki.webp" alt="غلاف كتاب الفقه المالكي" loading="lazy">
+          <h3 class="book-title">الفقه المالكي</h3>
+          <p class="book-meta">الصف الأول الثانوي • ٢٩٨ صفحة • ٢.٥ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-1-sec/fiqh-maliki.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s1">
+          <img class="book-cover" src="assets/covers/grade-1-sec-islamic-culture-term1.webp" alt="غلاف كتاب الثقافة الإسلامية — الترم الأول" loading="lazy">
+          <h3 class="book-title">الثقافة الإسلامية — الترم الأول</h3>
+          <p class="book-meta">الصف الأول الثانوي • ١٦٧ صفحة • ٧٢.٨ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://github.com/ghaith-alazhar/ghaith-alazhar.github.io/releases/download/books-v1/islamic-culture-term1.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s2">
+          <img class="book-cover" src="assets/covers/grade-2-sec-tawhid.webp" alt="غلاف كتاب تيسير شرح جوهرة التوحيد — ج٢" loading="lazy">
+          <h3 class="book-title">تيسير شرح جوهرة التوحيد — ج٢</h3>
+          <p class="book-meta">الصف الثاني الثانوي • ١٥٣ صفحة • ٣.٣ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-2-sec/tawhid.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s2">
+          <img class="book-cover" src="assets/covers/grade-2-sec-firaq-memo.webp" alt="غلاف كتاب مذكرة الفرق" loading="lazy">
+          <h3 class="book-title">مذكرة الفرق</h3>
+          <p class="book-meta">الصف الثاني الثانوي • ٤٩ صفحة • ١.٧ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-2-sec/firaq-memo.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s2">
+          <img class="book-cover" src="assets/covers/grade-2-sec-hadith.webp" alt="غلاف كتاب الحديث" loading="lazy">
+          <h3 class="book-title">الحديث</h3>
+          <p class="book-meta">الصف الثاني الثانوي • ١٥٧ صفحة • ١.٨ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-2-sec/hadith.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s2">
+          <img class="book-cover" src="assets/covers/grade-2-sec-tafsir-nasafi.webp" alt="غلاف كتاب تيسير تفسير النسفي" loading="lazy">
+          <h3 class="book-title">تيسير تفسير النسفي</h3>
+          <p class="book-meta">الصف الثاني الثانوي • ٢٣٢ صفحة • ٥.٥ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-2-sec/tafsir-nasafi.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s2">
+          <img class="book-cover" src="assets/covers/grade-2-sec-fiqh-hanafi.webp" alt="غلاف كتاب المختار من الاختيار" loading="lazy">
+          <h3 class="book-title">المختار من الاختيار</h3>
+          <p class="book-meta">الصف الثاني الثانوي • ٢٣٨ صفحة • ٢.٤ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-2-sec/fiqh-hanafi.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s2">
+          <img class="book-cover" src="assets/covers/grade-2-sec-fiqh-shafii.webp" alt="غلاف كتاب المختار من الإقناع" loading="lazy">
+          <h3 class="book-title">المختار من الإقناع</h3>
+          <p class="book-meta">الصف الثاني الثانوي • ٢٤٧ صفحة • ٢.٥ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-2-sec/fiqh-shafii.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s2">
+          <img class="book-cover" src="assets/covers/grade-2-sec-fiqh-maliki.webp" alt="غلاف كتاب المختار من الشرح الصغير" loading="lazy">
+          <h3 class="book-title">المختار من الشرح الصغير</h3>
+          <p class="book-meta">الصف الثاني الثانوي • ٢٧٢ صفحة • ١.٩ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-2-sec/fiqh-maliki.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s3">
+          <img class="book-cover" src="assets/covers/grade-3-sec-tawhid.webp" alt="غلاف كتاب تيسير شرح جوهرة التوحيد — ج٣" loading="lazy">
+          <h3 class="book-title">تيسير شرح جوهرة التوحيد — ج٣</h3>
+          <p class="book-meta">الصف الثالث الثانوي • ١٣٨ صفحة • ٢.٦ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-sec/tawhid.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s3">
+          <img class="book-cover" src="assets/covers/grade-3-sec-hadith.webp" alt="غلاف كتاب تيسير فتح المبدي" loading="lazy">
+          <h3 class="book-title">تيسير فتح المبدي</h3>
+          <p class="book-meta">الصف الثالث الثانوي • ١٥٠ صفحة • ١.٩ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-sec/hadith.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s3">
+          <img class="book-cover" src="assets/covers/grade-3-sec-tafsir-nasafi.webp" alt="غلاف كتاب تيسير تفسير النسفي — جزء الذاريات" loading="lazy">
+          <h3 class="book-title">تيسير تفسير النسفي — جزء الذاريات</h3>
+          <p class="book-meta">الصف الثالث الثانوي • ١٢٠ صفحة • ٣.١ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-sec/tafsir-nasafi.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s3">
+          <img class="book-cover" src="assets/covers/grade-3-sec-fiqh-hanafi.webp" alt="غلاف كتاب المختار من الاختيار" loading="lazy">
+          <h3 class="book-title">المختار من الاختيار</h3>
+          <p class="book-meta">الصف الثالث الثانوي • ٢٩٦ صفحة • ٢.٩ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-sec/fiqh-hanafi.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s3">
+          <img class="book-cover" src="assets/covers/grade-3-sec-fiqh-shafii.webp" alt="غلاف كتاب المختار من الإقناع" loading="lazy">
+          <h3 class="book-title">المختار من الإقناع</h3>
+          <p class="book-meta">الصف الثالث الثانوي • ٢١٦ صفحة • ٢.٠ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-sec/fiqh-shafii.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s3">
+          <img class="book-cover" src="assets/covers/grade-3-sec-fiqh-maliki.webp" alt="غلاف كتاب المختار من الشرح الصغير" loading="lazy">
+          <h3 class="book-title">المختار من الشرح الصغير</h3>
+          <p class="book-meta">الصف الثالث الثانوي • ٢٦٤ صفحة • ٢.٣ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-sec/fiqh-maliki.pdf" download>تحميل PDF</a>
+        </article>
+        <article class="book-card" data-grade="s3">
+          <img class="book-cover" src="assets/covers/grade-3-sec-al-wajiz-mirath.webp" alt="غلاف كتاب الوجيز في الميراث" loading="lazy">
+          <h3 class="book-title">الوجيز في الميراث</h3>
+          <p class="book-meta">الصف الثالث الثانوي • ٨١ صفحة • ١.٥ ميجا</p>
+          <span class="book-gift">هدية مجانية</span>
+          <a class="btn btn-emerald book-dl" href="https://ghaith-alazhar.github.io/books/grade-3-sec/al-wajiz-mirath.pdf" download>تحميل PDF</a>
+        </article>
+        </div>
+      </section>
+
       <section class="screen" id="screen-year">
         <p class="crumb">الرئيسية ← <b>الصف الأول الإعدادي</b> ← الترم الأول</p>
         <h2 class="page-title">الصف الأول الإعدادي — الترم الأول</h2>
@@ -2125,7 +2404,7 @@
 
     <script>
       /* ===== التنقّل بين الشاشات ===== */
-      var SCREENS = ['home','library','year','lesson','exam','bot','owner'];
+      var SCREENS = ['home','library','books','year','lesson','exam','bot','owner'];
       function go(id, anchor){
         SCREENS.forEach(function(s){
           document.getElementById('screen-' + s).classList.toggle('show', s === id);
@@ -2154,6 +2433,18 @@
         clearTimeout(window._soonT);
         window._soonT = setTimeout(function(){ t.classList.remove('show'); }, 2600);
         return false;
+      }
+      function filterBooks(g, el){
+        document.querySelectorAll('#screen-books .chip').forEach(function(c){ c.classList.remove('sel'); });
+        if(el) el.classList.add('sel');
+        var n = 0;
+        document.querySelectorAll('#screen-books .book-card').forEach(function(card){
+          var show = (g === 'all' || card.getAttribute('data-grade') === g);
+          card.style.display = show ? '' : 'none';
+          if(show) n++;
+        });
+        var cnt = document.getElementById('books-count');
+        if(cnt) cnt.textContent = 'يظهر الآن: ' + toAr(n) + (n === 1 ? ' كتاب' : ' كتابًا');
       }
       function goYear(g){
         go('library');
@@ -2846,7 +3137,12 @@
 
         if('serviceWorker' in navigator){
           window.addEventListener('load', function(){
-            navigator.serviceWorker.register('sw.js').catch(function(){});
+            navigator.serviceWorker.register('sw.js').then(function(reg){
+              setInterval(function(){ reg.update(); }, 30 * 60 * 1000);
+              document.addEventListener('visibilitychange', function(){
+                if(!document.hidden) reg.update();
+              });
+            }).catch(function(){});
           });
         }
 
