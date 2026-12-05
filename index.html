@@ -253,6 +253,15 @@
       .lesson-list{display:flex;flex-direction:column;gap:12px;margin-top:18px}
       #soon-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#073B2C;color:#fff;padding:11px 22px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.3s;z-index:300;max-width:92vw;text-align:center}
       #soon-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+      .idx-subj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+      .idx-subj-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+      .idx-subj-head h3{font-family:"Amiri",serif;font-size:1.4rem;color:var(--emerald-deep)}
+      .idx-count{background:var(--good-bg);color:var(--emerald-deep);border-radius:999px;padding:2px 12px;font-size:.82rem;font-weight:800}
+      .idx-row{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:none;border:none;border-bottom:1px dashed var(--line);padding:11px 4px;font-family:inherit;font-size:1rem;color:var(--ink);cursor:pointer}
+      .idx-row:last-child{border-bottom:none}
+      .idx-row:hover{color:var(--emerald)}
+      .idx-row .l-num{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--good-bg);color:var(--emerald-deep);font-weight:900;border:1.5px solid var(--emerald);font-size:.92rem}
+      .idx-row .idx-arrow{margin-inline-start:auto;color:var(--gold);font-weight:900}
       .books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:10px}
       .book-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
       .book-cover{width:150px;border-radius:8px;box-shadow:0 6px 18px rgba(7,59,44,.18)}
@@ -633,6 +642,7 @@
       html[dir="rtl"] .toggle[aria-pressed="true"]::after{transform:translateX(22px)}
 
       /* ===== مكتبة الدروس المفرّغة ===== */
+      .lib-group-head{grid-column:1/-1;font-family:"Amiri",serif;font-size:1.35rem;color:var(--emerald-deep);border-bottom:2px solid var(--gold);padding:10px 2px 6px;margin-top:8px}
       .lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
       @media (max-width:900px){.lib-grid{grid-template-columns:1fr 1fr}}
       @media (max-width:560px){.lib-grid{grid-template-columns:1fr}}
@@ -801,18 +811,19 @@
         <nav class="mainnav" aria-label="شاشات المنصة">
           <button type="button" data-nav="home" class="active" onclick="go('home')">الرئيسية</button>
           <button type="button" data-nav="library" onclick="go('library')">مكتبة الدروس</button>
-          <button type="button" data-nav="year" onclick="go('year')">صفحة السنة</button>
+          <button type="button" data-nav="year" onclick="go('home','years-reg')">صفحة السنة</button>
           <button type="button" data-nav="lesson" onclick="go('lesson')">الدرس</button>
           <button type="button" data-nav="exam" onclick="go('exam')">الامتحان</button>
           <button type="button" data-nav="bot" onclick="go('bot')">بوت الطالب</button>
           <button type="button" data-nav="owner" class="owner" onclick="go('owner')">دخول المالك</button>
+          <button type="button" class="cm-open" onclick="go('index')" title="فهرس المواد والمواضيع">الفهرس</button>
           <button type="button" class="cm-open" onclick="go('books')" title="مكتبة الكتب الرسمية">مكتبة الكتب</button>
           <button type="button" class="cm-open" onclick="cmOpen()" aria-haspopup="dialog" title="رفع وتنزيل محتوى المنصة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V8m0 0L3.8 11.2M7 8l3.2 3.2M17 4v12m0 0l3.2-3.2M17 16l-3.2-3.2"/></svg> إدارة المحتوى</button>
         </nav>
       </div>
       <div class="sections-strip">
         <div class="wrap sections-in">
-          <button type="button" class="sec-btn" onclick="go('year')">
+          <button type="button" class="sec-btn" onclick="go('home','years-reg')">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
             جدول الدروس
           </button>
@@ -865,21 +876,21 @@
 
         <span class="stage-label">المرحلة الإعدادية</span>
         <div class="years-grid">
-          <button type="button" class="year-card" onclick="go('year')">
+          <button type="button" class="year-card" onclick="openYear('g1')">
             <span class="y-num">١</span>
             <span class="y-name">الصف الأول الإعدادي</span>
             <span class="y-meta">٥ مواد شرعية • الترم الأول والثاني</span>
             <span class="badge-soon">الدروس جاهزة — ابدأ الآن</span>
             <span class="y-go">افتح السنة ←</span>
           </button>
-          <button type="button" class="year-card" onclick="goYear('g2')">
+          <button type="button" class="year-card" onclick="openYear('g2')">
             <span class="y-num">٢</span>
             <span class="y-name">الصف الثاني الإعدادي</span>
             <span class="y-meta">٥ مواد شرعية • الترم الأول والثاني</span>
             <span class="badge-soon">٢٥ درسًا جاهزًا</span>
             <span class="y-go">افتح السنة ←</span>
           </button>
-          <button type="button" class="year-card" onclick="goYear('g3')">
+          <button type="button" class="year-card" onclick="openYear('g3')">
             <span class="y-num">٣</span>
             <span class="y-name">الصف الثالث الإعدادي</span>
             <span class="y-meta">٥ مواد شرعية • الترم الأول والثاني</span>
@@ -890,27 +901,33 @@
 
         <span class="stage-label">المرحلة الثانوية</span>
         <div class="years-grid">
-          <button type="button" class="year-card" onclick="goYear('s1')">
+          <button type="button" class="year-card" onclick="openYear('s1')">
             <span class="y-num">١</span>
             <span class="y-name">الصف الأول الثانوي</span>
             <span class="y-meta">نظام البكالوريا الأزهرية • علمي وأدبي</span>
             <span class="badge-soon">٧ دروس جاهزة</span>
             <span class="y-go">افتح السنة ←</span>
           </button>
-          <button type="button" class="year-card" onclick="goYear('s2')">
+          <button type="button" class="year-card" onclick="openYear('s2')">
             <span class="y-num">٢</span>
             <span class="y-name">الصف الثاني الثانوي</span>
             <span class="y-meta">علمي وأدبي • الفقه بالمذاهب</span>
             <span class="badge-soon">تُفتح تباعًا</span>
             <span class="y-go">افتح السنة ←</span>
           </button>
-          <button type="button" class="year-card" onclick="goYear('s3')">
+          <button type="button" class="year-card" onclick="openYear('s3')">
             <span class="y-num">٣</span>
             <span class="y-name">الصف الثالث الثانوي</span>
             <span class="y-meta">علمي وأدبي • مع مادة الميراث</span>
             <span class="badge-soon">تُفتح تباعًا</span>
             <span class="y-go">افتح السنة ←</span>
           </button>
+        </div>
+
+        <div class="sec-head"><h2>فهرس المواد</h2><span class="rule"></span></div>
+        <div class="cta-band">
+          <p>كل مادة لها فهرس مواضيعها — اضغط أي موضوع تدخل لدرسه مباشرة.</p>
+          <button type="button" class="btn btn-gold" onclick="go('index')">افتح فهرس المواد</button>
         </div>
 
         <div class="sec-head"><h2>مكتبة الكتب — هدية مجانية</h2><span class="rule"></span></div>
@@ -971,13 +988,15 @@
         <p class="lib-empty" id="lib-empty" style="display:none">لا دروس مفرّغة بعد لهذا الصف — التفريغ جارٍ تباعًا ضمن أسبوع جمع البيانات، وستظهر الدروس هنا فور اكتمالها وتوثيقها.</p>
 
         <div class="lib-grid" id="lib-grid">
+          <h3 class="lib-group-head" data-grade="g1">التوحيد — الصف الأول الإعدادي</h3>
         <article class="lib-card" data-grade="g1">
-          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد (أصول الدين)</span></div>
+          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد</span></div>
           <h3 class="lib-title">الدرس الأول — مبادئ علم التوحيد</h3>
           <p class="lib-meta">الصف الأول الإعدادي • الترم الأول • ١٬٦٠٥ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=hGTUoRiYPUs" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g1">التوحيد — الصف الأول الإعدادي</h3>
         <article class="lib-card" data-grade="g1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد</span></div>
           <h3 class="lib-title">الدرس الثاني — أقسام الحكم العقلي</h3>
@@ -1006,6 +1025,7 @@
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=OpE3MK9r_cA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g1">التفسير — الصف الأول الإعدادي</h3>
         <article class="lib-card" data-grade="g1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">الموضوع الأول</h3>
@@ -1041,6 +1061,14 @@
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=E6ASnFJRZD4" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+        <article class="lib-card" data-grade="g1">
+          <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
+          <h3 class="lib-title">الموضوع السادس — العدل في الشهادة</h3>
+          <p class="lib-meta">الصف الأول الإعدادي • الترم الأول • ٦٣٦ كلمة مفرّغة</p>
+          <p class="lib-note">وُجد هذا الفيديو مصنّفًا خطأً في قائمة الصف الثاني الإعدادي، ومكانه الصحيح هنا في الصف الأول.</p>
+          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=TL_pL6_wxaA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
+        </article>
+          <h3 class="lib-group-head" data-grade="g1">الحديث — الصف الأول الإعدادي</h3>
         <article class="lib-card" data-grade="g1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#2E6DA4">الحديث</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">الحديث الأول</h3>
@@ -1111,6 +1139,7 @@
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=UhLM5MlTSk4" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g1">السيرة النبوية — الصف الأول الإعدادي</h3>
         <article class="lib-card" data-grade="g1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#5B4A8A">السيرة النبوية</span></div>
           <h3 class="lib-title">الدرس الأول</h3>
@@ -1118,6 +1147,7 @@
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=jcsNz1a1SpQ" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g1">الفقه الحنفي — الصف الأول الإعدادي</h3>
         <article class="lib-card" data-grade="g1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#8C4A2F">الفقه الحنفي</span></div>
           <h3 class="lib-title">كتاب الطهارة</h3>
@@ -1195,41 +1225,36 @@
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=-2vlRwp4lOk" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
-        <article class="lib-card" data-grade="g1">
-          <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
-          <h3 class="lib-title">الموضوع السادس — العدل في الشهادة</h3>
-          <p class="lib-meta">الصف الأول الإعدادي • الترم الأول • ٦٣٦ كلمة مفرّغة</p>
-          <p class="lib-note">وُجد هذا الفيديو مصنّفًا خطأً في قائمة الصف الثاني الإعدادي، ومكانه الصحيح هنا في الصف الأول.</p>
-          <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=TL_pL6_wxaA" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
-        </article>
+          <h3 class="lib-group-head" data-grade="g2">التوحيد — الصف الثاني الإعدادي</h3>
         <article class="lib-card" data-grade="g2">
-          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد (أصول الدين)</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
+          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">الدرس الأول — الإيمان والإسلام</h3>
           <p class="lib-meta">الصف الثاني الإعدادي • الترم الأول • ١٬٤٢٧ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=69SIyEufC1c" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         <article class="lib-card" data-grade="g2">
-          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد (أصول الدين)</span></div>
+          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد</span></div>
           <h3 class="lib-title">الدرس الثاني — زيادة الإيمان ونقصانه (تابع الدرس الأول)</h3>
           <p class="lib-meta">الصف الثاني الإعدادي • الترم الأول • ٨٥٣ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=anHsNXN4O6I" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         <article class="lib-card" data-grade="g2">
-          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد (أصول الدين)</span></div>
+          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد</span></div>
           <h3 class="lib-title">الدرس الثالث — النبوات</h3>
           <p class="lib-meta">الصف الثاني الإعدادي • الترم الأول • ٧٩٠ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=LCP8C1OtPlQ" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         <article class="lib-card" data-grade="g2">
-          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد (أصول الدين)</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
+          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">الدرس الرابع — ما يجب للرسل إجمالًا وتفصيلًا</h3>
           <p class="lib-meta">الصف الثاني الإعدادي • الترم الأول • ٢٬٩٤٩ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=Oo4rGHXIbFo" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g2">التفسير — الصف الثاني الإعدادي</h3>
         <article class="lib-card" data-grade="g2">
           <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span></div>
           <h3 class="lib-title">الموضوع الأول — أداء الأمانة والعدل</h3>
@@ -1279,6 +1304,7 @@
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=F33sn57VSsI" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g2">الحديث — الصف الثاني الإعدادي</h3>
         <article class="lib-card" data-grade="g2">
           <div class="lib-top"><span class="lib-subj" style="--sc:#2E6DA4">الحديث</span></div>
           <h3 class="lib-title">الحديث الأول — شعب الإيمان</h3>
@@ -1286,6 +1312,7 @@
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=yYoBDmEj7IM" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g2">السيرة النبوية — الصف الثاني الإعدادي</h3>
         <article class="lib-card" data-grade="g2">
           <div class="lib-top"><span class="lib-subj" style="--sc:#5B4A8A">السيرة النبوية</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">الدرس الأول — الهجرة إلى المدينة وأسبابها</h3>
@@ -1300,6 +1327,7 @@
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=hnCX66vc03I" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g2">الفقه الحنفي — الصف الثاني الإعدادي</h3>
         <article class="lib-card" data-grade="g2">
           <div class="lib-top"><span class="lib-subj" style="--sc:#8C4A2F">الفقه الحنفي</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">كتاب البيوع — الدرس الأول</h3>
@@ -1328,6 +1356,7 @@
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=OUZovjTYgeE" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g2">الفقه الشافعي — الصف الثاني الإعدادي</h3>
         <article class="lib-card" data-grade="g2">
           <div class="lib-top"><span class="lib-subj" style="--sc:#14666B">الفقه الشافعي</span></div>
           <h3 class="lib-title">الدرس الأول — الهبة</h3>
@@ -1377,34 +1406,36 @@
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=hris-eTM3M8" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g3">التوحيد — الصف الثالث الإعدادي</h3>
         <article class="lib-card" data-grade="g3">
-          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد (أصول الدين)</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
+          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">الدرس الأول — سؤال القبر</h3>
           <p class="lib-meta">الصف الثالث الإعدادي • الترم الأول • ١٬٣٢٣ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=QXJ-y0FXjv8" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         <article class="lib-card" data-grade="g3">
-          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد (أصول الدين)</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
+          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">الدرس الثاني — نعيم القبر وعذابه</h3>
           <p class="lib-meta">الصف الثالث الإعدادي • الترم الأول • ١٬١٢٥ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=sqWWbPvYnOo" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         <article class="lib-card" data-grade="g3">
-          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد (أصول الدين)</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
+          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">الدرس الثالث — البعث والنشر</h3>
           <p class="lib-meta">الصف الثالث الإعدادي • الترم الأول • ٩٥٣ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=N8MmCtyHmSY" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
         <article class="lib-card" data-grade="g3">
-          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد (أصول الدين)</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
+          <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">الدرس الرابع — الحشر والميزان</h3>
           <p class="lib-meta">الصف الثالث الإعدادي • الترم الأول • ١٬١٢٤ كلمة مفرّغة</p>
           
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=SGFaMgUTuyE" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g3">التفسير — الصف الثالث الإعدادي</h3>
         <article class="lib-card" data-grade="g3">
           <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span></div>
           <h3 class="lib-title">الموضوع الأول — لا يأتون بمثله</h3>
@@ -1447,6 +1478,7 @@
 
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=Gq-jzuuVcx0" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g3">الثقافة الإسلامية — الصف الثالث الإعدادي</h3>
         <article class="lib-card" data-grade="g3">
           <div class="lib-top"><span class="lib-subj" style="--sc:#8A2F5C">الثقافة الإسلامية</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">الموضوع الأول — سماحة الإسلام في معاملة أهل الأديان الأخرى (الجزء الأول)</h3>
@@ -1468,6 +1500,7 @@
 
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=4g_3DpyIByU" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="g3">الحديث — الصف الثالث الإعدادي</h3>
         <article class="lib-card" data-grade="g3">
           <div class="lib-top"><span class="lib-subj" style="--sc:#2E6DA4">الحديث</span><span class="warn-badge" title="مواضع في هذا الدرس موثّقة في سجل التفريغ وتحتاج مراجعة بشرية بالسماع">⚠️ يحتاج مراجعة</span></div>
           <h3 class="lib-title">الحديث الأول — حق المسلم على المسلم</h3>
@@ -1510,6 +1543,7 @@
 
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=-etuGsRqkps" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="s1">الحديث — الصف الأول الثانوي</h3>
         <article class="lib-card" data-grade="s1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#2E6DA4">الحديث</span></div>
           <h3 class="lib-title">الحديث الحادي عشر — ثواب الغرس والزرع</h3>
@@ -1518,6 +1552,7 @@
           <p class="lib-note">وُجد هذا الفيديو مصنّفًا خطأً في قائمة الصف الثالث الإعدادي، ومكانه الصحيح هنا في الصف الأول الثانوي (أدبي)؛ والترم غير مؤكد من المصدر.</p>
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=sVeje1JaDPY" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="s1">التفسير — الصف الأول الثانوي</h3>
         <article class="lib-card" data-grade="s1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#7A5C14">التفسير</span></div>
           <h3 class="lib-title">سورة النبأ كاملة</h3>
@@ -1526,6 +1561,7 @@
           <p class="lib-note">الترم غير مؤكد من المصدر — لم يصرّح به المعلّم داخل الدرس، كما هو موثّق في سجل التفريغ.</p>
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=G3kpi86Od5k" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="s1">الفقه الحنفي — الصف الأول الثانوي</h3>
         <article class="lib-card" data-grade="s1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#8C4A2F">الفقه الحنفي</span></div>
           <h3 class="lib-title">المحاضرة الثالثة — الاستنجاء والأوقات المكروهة</h3>
@@ -1534,6 +1570,7 @@
           <p class="lib-note">الترم غير مؤكد من المصدر — لم يصرّح به المعلّم داخل الدرس، كما هو موثّق في سجل التفريغ.</p>
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=nl0CQJTkphE" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="s1">الفقه الشافعي — الصف الأول الثانوي</h3>
         <article class="lib-card" data-grade="s1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#14666B">الفقه الشافعي</span></div>
           <h3 class="lib-title">نواقض الوضوء</h3>
@@ -1542,6 +1579,7 @@
           <p class="lib-note">الترم غير مؤكد من المصدر — لم يصرّح به المعلّم داخل الدرس، كما هو موثّق في سجل التفريغ.</p>
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=LblVcvfK74A" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="s1">مصطلح الحديث — الصف الأول الثانوي</h3>
         <article class="lib-card" data-grade="s1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#6E7B26">مصطلح الحديث</span></div>
           <h3 class="lib-title">مصطلح الحديث بالكامل</h3>
@@ -1550,6 +1588,7 @@
           <p class="lib-note">الترم غير مؤكد من المصدر — لم يصرّح به المعلّم داخل الدرس، كما هو موثّق في سجل التفريغ.</p>
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=bLSTaIZCibg" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="s1">التوحيد — الصف الأول الثانوي</h3>
         <article class="lib-card" data-grade="s1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#12876A">التوحيد</span></div>
           <h3 class="lib-title">النظر ومسالكه</h3>
@@ -1558,6 +1597,7 @@
           <p class="lib-note">الترم غير مؤكد من المصدر — لم يصرّح به المعلّم داخل الدرس، كما هو موثّق في سجل التفريغ.</p>
           <a class="btn btn-emerald btn-sm lib-watch" href="https://www.youtube.com/watch?v=_wpHULOmSe0" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> شاهد الشرح</a>
         </article>
+          <h3 class="lib-group-head" data-grade="s1">علوم القرآن — الصف الأول الثانوي</h3>
         <article class="lib-card" data-grade="s1">
           <div class="lib-top"><span class="lib-subj" style="--sc:#33526B">علوم القرآن</span></div>
           <h3 class="lib-title">علوم القرآن بالكامل</h3>
@@ -1833,20 +1873,36 @@
         </div>
       </section>
 
+      <section class="screen" id="screen-index">
+        <button type="button" class="crumb" onclick="go('home')">→ الرئيسية</button>
+        <h2 class="page-title">فِهْرِسُ الْمَوَادّ</h2>
+        <p class="page-lead">كل مادة لها فهرس مواضيعها لوحدها — اختر السنة ثم المادة، واضغط أي موضوع تدخل لدرسه مباشرة.</p>
+        <div class="lib-chips" id="index-chips">
+          <button type="button" class="chip sel" onclick="renderIndex('g1',this)">الأول الإعدادي</button>
+          <button type="button" class="chip" onclick="renderIndex('g2',this)">الثاني الإعدادي</button>
+          <button type="button" class="chip" onclick="renderIndex('g3',this)">الثالث الإعدادي</button>
+          <button type="button" class="chip" onclick="renderIndex('s1',this)">الأول الثانوي</button>
+          <button type="button" class="chip" onclick="renderIndex('s2',this)">الثاني الثانوي</button>
+          <button type="button" class="chip" onclick="renderIndex('s3',this)">الثالث الثانوي</button>
+        </div>
+        <div id="index-body"></div>
+      </section>
+
       <section class="screen" id="screen-year">
-        <p class="crumb">الرئيسية ← <b>الصف الأول الإعدادي</b> ← الترم الأول</p>
-        <h2 class="page-title">الصف الأول الإعدادي — الترم الأول</h2>
-        <p class="page-lead">خمس مواد شرعية مقررة هذا الترم. اختر مادة لعرض جدول دروسها، ولكل درس: شرح تفاعلي، ومراجعة سريعة، وامتحان بتصحيح فوري.</p>
+        <p class="crumb">الرئيسية ← <b id="year-crumb-grade">الصف الأول الإعدادي</b></p>
+        <h2 class="page-title" id="year-title">الصف الأول الإعدادي — الترم الأول</h2>
+        <p class="page-lead" id="year-lead">خمس مواد شرعية مقررة هذا الترم. اختر مادة لعرض جدول دروسها، ولكل درس: شرح تفاعلي، ومراجعة سريعة، وامتحان بتصحيح فوري.</p>
         <div class="years-strip" aria-label="سجل السنوات">
           <span class="ys-label">سجل السنوات:</span>
-          <button type="button" class="ys-btn sel">الأول الإعدادي</button>
-          <button type="button" class="ys-btn" onclick="goYear('g2')">الثاني الإعدادي</button>
-          <button type="button" class="ys-btn" onclick="goYear('g3')">الثالث الإعدادي</button>
-          <button type="button" class="ys-btn" onclick="goYear('s1')">الأول الثانوي</button>
-          <button type="button" class="ys-btn" onclick="goYear('s2')">الثاني الثانوي</button>
-          <button type="button" class="ys-btn" onclick="goYear('s3')">الثالث الثانوي</button>
+          <button type="button" class="ys-btn sel" data-yg="g1" onclick="openYear('g1')">الأول الإعدادي</button>
+          <button type="button" class="ys-btn" data-yg="g2" onclick="openYear('g2')">الثاني الإعدادي</button>
+          <button type="button" class="ys-btn" data-yg="g3" onclick="openYear('g3')">الثالث الإعدادي</button>
+          <button type="button" class="ys-btn" data-yg="s1" onclick="openYear('s1')">الأول الثانوي</button>
+          <button type="button" class="ys-btn" data-yg="s2" onclick="openYear('s2')">الثاني الثانوي</button>
+          <button type="button" class="ys-btn" data-yg="s3" onclick="openYear('s3')">الثالث الثانوي</button>
         </div>
 
+        <div id="year-static">
         <div class="subjects" role="group" aria-label="المواد الشرعية">
           <button type="button" class="subject sel" style="--sc:#12876A" onclick="pickSubject(this,'التوحيد')">
             <span class="s-name">التوحيد</span>
@@ -1872,6 +1928,8 @@
 
         <div class="sec-head"><h2 id="schedule-title">جدول الدروس — التوحيد</h2><span class="rule"></span></div>
         <div class="lesson-list" id="lesson-list"></div>
+        </div>
+        <div id="year-alt" style="display:none"></div>
       </section>
 
       <!-- ============ الشاشة ٣: الدرس التفاعلي ============ -->
@@ -1964,7 +2022,7 @@
           </ul>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
             <button type="button" class="btn btn-emerald" onclick="go('exam')">ابدأ امتحان الدرس</button>
-            <button type="button" class="btn btn-outline" onclick="go('year')">عودة إلى جدول الدروس</button>
+            <button type="button" class="btn btn-outline" onclick="openYear(window.YEAR_GRADE || 'g1')">عودة إلى جدول الدروس</button>
           </div>
         </div>
 </div>
@@ -1973,6 +2031,7 @@
           <p id="lp-sub" style="color:var(--ink-soft)"></p>
           <p>الشرح التفاعلي لهذا الدرس (الخريطة الذهنية وبطاقات المراجعة والأسئلة) يُبنى الآن من التفريغ الموثّق لشرح المعلّم ومطابقته على الكتاب الرسمي، وسيظهر هنا فور اعتماده — لا نعرض شرحًا غير موثّق.</p>
           <p>وحتى يكتمل، تقدر تشاهد شرح الدرس المصوّر من مكتبة الدروس المفرّغة:</p>
+          <a id="lp-watch" class="btn btn-emerald" href="#" target="_blank" rel="noopener" style="display:none">شاهد الشرح المصوّر</a>
           <button type="button" class="btn btn-emerald" onclick="go('library')">افتح مكتبة الدروس</button>
         </div>
       </section>
@@ -2404,7 +2463,7 @@
 
     <script>
       /* ===== التنقّل بين الشاشات ===== */
-      var SCREENS = ['home','library','books','year','lesson','exam','bot','owner'];
+      var SCREENS = ['home','library','books','index','year','lesson','exam','bot','owner'];
       function go(id, anchor){
         SCREENS.forEach(function(s){
           document.getElementById('screen-' + s).classList.toggle('show', s === id);
@@ -2446,6 +2505,104 @@
         var cnt = document.getElementById('books-count');
         if(cnt) cnt.textContent = 'يظهر الآن: ' + toAr(n) + (n === 1 ? ' كتاب' : ' كتابًا');
       }
+      var YEAR_GRADE = 'g1';
+      var GRADE_NAMES = {g1:'الصف الأول الإعدادي', g2:'الصف الثاني الإعدادي', g3:'الصف الثالث الإعدادي', s1:'الصف الأول الثانوي', s2:'الصف الثاني الثانوي', s3:'الصف الثالث الثانوي'};
+      function openYear(g){
+        window.YEAR_GRADE = g; YEAR_GRADE = g;
+        var name = GRADE_NAMES[g] || '';
+        document.getElementById('year-crumb-grade').textContent = name;
+        document.querySelectorAll('.ys-btn').forEach(function(b){ b.classList.toggle('sel', b.getAttribute('data-yg') === g); });
+        var statik = document.getElementById('year-static');
+        var alt = document.getElementById('year-alt');
+        if(g === 'g1'){
+          document.getElementById('year-title').textContent = name + ' — الترم الأول';
+          document.getElementById('year-lead').textContent = 'خمس مواد شرعية مقررة هذا الترم. اختر مادة لعرض جدول دروسها، ولكل درس: شرح تفاعلي، ومراجعة سريعة، وامتحان بتصحيح فوري.';
+          statik.style.display = ''; alt.style.display = 'none';
+        } else {
+          document.getElementById('year-title').textContent = name;
+          statik.style.display = 'none'; alt.style.display = '';
+          var groups = {}, order = [];
+          document.querySelectorAll('.lib-card').forEach(function(card){
+            if(card.getAttribute('data-grade') !== g) return;
+            var subj = card.querySelector('.lib-subj').textContent.trim();
+            var title = card.querySelector('.lib-title').textContent.trim();
+            var watch = card.querySelector('.lib-watch');
+            if(!groups[subj]){ groups[subj] = []; order.push(subj); }
+            groups[subj].push({title: title, href: watch ? watch.getAttribute('href') : ''});
+          });
+          var total = order.reduce(function(a, k){ return a + groups[k].length; }, 0);
+          if(total === 0){
+            document.getElementById('year-lead').textContent = 'دروس هذه السنة تُجمع وتُفرّغ الآن ضمن خطة جمع البيانات — وكتبها الرسمية متاحة للتحميل في مكتبة الكتب.';
+            alt.innerHTML = '<div class="cta-band"><p>كتب ' + name + ' الرسمية جاهزة للتحميل مجانًا في مكتبة الكتب، والدروس المفرّغة في الطريق.</p><button type="button" class="btn btn-gold" onclick="go(\'books\')">افتح مكتبة الكتب</button></div>';
+          } else {
+            document.getElementById('year-lead').textContent = 'دروس ' + name + ' المفرّغة والموثّقة حتى الآن (' + toAr(total) + ' درسًا) — الشرح التفاعلي لكل درس يُبنى من تفريغه الموثّق.';
+            var html = '';
+            order.forEach(function(subj){
+              html += '<div class="sec-head"><h2>جدول الدروس — ' + subj + '</h2><span class="rule"></span></div><div class="lesson-list">';
+              groups[subj].forEach(function(L, i){
+                html += '<div class="lesson-row"><span class="l-num">' + toAr(i + 1) + '</span><span class="l-main"><span class="l-title">' + L.title + '</span></span>' + (L.href ? '<a class="btn btn-emerald btn-sm" href="' + L.href + '" target="_blank" rel="noopener">شاهد الشرح</a>' : '') + '</div>';
+              });
+              html += '</div>';
+            });
+            html += '<div style="margin-top:16px"><button type="button" class="btn btn-outline" onclick="goYear(\'' + g + '\')">افتح هذه الدروس في مكتبة الدروس</button></div>';
+            alt.innerHTML = html;
+          }
+        }
+        go('year');
+      }
+      var IDX = [];
+      function renderIndex(g, btn){
+        if(btn){
+          document.querySelectorAll('#index-chips .chip').forEach(function(c){ c.classList.remove('sel'); });
+          btn.classList.add('sel');
+        }
+        IDX = [];
+        var groups = {}, order = [];
+        document.querySelectorAll('.lib-card').forEach(function(card){
+          if(card.getAttribute('data-grade') !== g) return;
+          var subj = card.querySelector('.lib-subj').textContent.trim();
+          var title = card.querySelector('.lib-title').textContent.trim();
+          var w = card.querySelector('.lib-watch');
+          if(!groups[subj]){ groups[subj] = []; order.push(subj); }
+          groups[subj].push({t: title, href: w ? w.getAttribute('href') : ''});
+        });
+        var body = document.getElementById('index-body');
+        if(!order.length){
+          body.innerHTML = '<div class="cta-band"><p>مواضيع هذه السنة تُجمع وتُفرّغ الآن — فهرسها يظهر هنا فور اعتماد الدروس.</p><button type="button" class="btn btn-gold" onclick="go(\'books\')">افتح مكتبة الكتب</button></div>';
+          return;
+        }
+        var html = '';
+        order.forEach(function(subj){
+          html += '<div class="idx-subj"><div class="idx-subj-head"><h3>' + subj + '</h3><span class="idx-count">' + toAr(groups[subj].length) + ' موضوعًا</span></div>';
+          groups[subj].forEach(function(L){
+            var i = IDX.push({g: g, subj: subj, t: L.t, href: L.href}) - 1;
+            html += '<button type="button" class="idx-row" onclick="openTopicIdx(' + i + ')"><span class="l-num">' + toAr(IDX.length) + '</span><span>' + L.t + '</span><span class="idx-arrow">←</span></button>';
+          });
+          html += '</div>';
+        });
+        body.innerHTML = html;
+      }
+      function openTopicIdx(i){
+        var it = IDX[i];
+        if(!it) return;
+        if(it.g === 'g1' && typeof LESSONS !== 'undefined' && LESSONS[it.subj]){
+          var list = LESSONS[it.subj];
+          for(var k = 0; k < list.length; k++){
+            if(it.t.indexOf(list[k].t) !== -1 || list[k].t.indexOf(it.t) !== -1){ openLesson(it.subj, k); return; }
+          }
+        }
+        document.getElementById('lesson-crumb').innerHTML = (GRADE_NAMES[it.g] || '') + ' ← ' + it.subj + ' ← <b>' + it.t + '</b>';
+        document.getElementById('lesson-title').textContent = it.t;
+        document.getElementById('lesson-lead').textContent = 'مادة ' + it.subj + ' — ' + (GRADE_NAMES[it.g] || '') + '. درس مفرّغ وموثّق في مكتبة غيث.';
+        document.getElementById('lesson-full').style.display = 'none';
+        var p = document.getElementById('lesson-pending');
+        p.style.display = '';
+        document.getElementById('lp-title').textContent = it.t;
+        document.getElementById('lp-sub').textContent = it.subj + ' — ' + (GRADE_NAMES[it.g] || '');
+        var w = document.getElementById('lp-watch');
+        if(it.href){ w.href = it.href; w.style.display = ''; } else { w.style.display = 'none'; }
+        go('lesson');
+      }
       function goYear(g){
         go('library');
         var chip = document.getElementById('chip-' + g);
@@ -2460,6 +2617,9 @@
           var show = (g === 'all') || (card.getAttribute('data-grade') === g);
           card.style.display = show ? '' : 'none';
           if(show) n++;
+        });
+        document.querySelectorAll('.lib-group-head').forEach(function(h){
+          h.style.display = (g === 'all' || h.getAttribute('data-grade') === g) ? '' : 'none';
         });
         document.getElementById('lib-shown').textContent = toAr(n);
         document.getElementById('lib-empty').style.display = n ? 'none' : 'block';
@@ -2531,6 +2691,7 @@
         if(!built){
           document.getElementById('lp-title').textContent = l.t;
           document.getElementById('lp-sub').textContent = l.s;
+          document.getElementById('lp-watch').style.display = 'none';
         }
         go('lesson', built ? anchor : null);
       }
