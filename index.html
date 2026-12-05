@@ -69,7 +69,6 @@
       .topbar{
         background:var(--emerald-dark);
         color:#F7F3EA;
-        position:sticky;top:0;z-index:60;
         box-shadow:0 4px 18px rgba(0,0,0,.25);
       }
       .topbar-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
@@ -2188,11 +2187,11 @@
           var stCls = l.st === 'done' ? 'status-done' : (l.st === 'prog' ? 'status-prog' : '');
           html += '<div class="lesson-row">'
             + '<span class="l-num">' + AR_NUM[i] + '</span>'
-            + '<div class="l-main"><button type="button" class="l-title l-title-btn" onclick="go(\'lesson\')" title="افتح شرح الدرس">' + l.t + '</button>'
+            + '<div class="l-main"><button type="button" class="l-title l-title-btn" onclick="openLesson(\'' + subject + '\',' + i + ')" title="افتح شرح الدرس">' + l.t + '</button>'
             + '<div class="l-sub">' + l.s + (l.stx ? ' • <span class="' + stCls + '">' + l.stx + '</span>' : '') + '</div></div>'
             + '<div class="l-actions">'
-            + '<button type="button" class="mini-btn primary" onclick="go(\'lesson\')">الشرح</button>'
-            + '<button type="button" class="mini-btn" onclick="go(\'lesson\',\'review\')">المراجعة</button>'
+            + '<button type="button" class="mini-btn primary" onclick="openLesson(\'' + subject + '\',' + i + ')">الشرح</button>'
+            + '<button type="button" class="mini-btn" onclick="openLesson(\'' + subject + '\',' + i + ',\'review\')">المراجعة</button>'
             + '<button type="button" class="mini-btn goldb" onclick="go(\'exam\')">الامتحان</button>'
             + '</div></div>';
         });

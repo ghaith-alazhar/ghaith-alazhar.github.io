@@ -1,6 +1,6 @@
 /* غيث الأزهر — Service Worker
    Cache-first لقشرة التطبيق والأصول المحلية، مع بديل أوفلاين للتنقّل. */
-var CACHE = 'ghaith-app-v2-20261205';
+var CACHE = 'ghaith-app-v3-20261205';
 var SHELL = [
   './',
   './index.html',
