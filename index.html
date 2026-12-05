@@ -912,14 +912,14 @@
             <span class="y-num">٢</span>
             <span class="y-name">الصف الثاني الثانوي</span>
             <span class="y-meta">علمي وأدبي • الفقه بالمذاهب</span>
-            <span class="badge-soon">تُفتح تباعًا</span>
+            <span class="badge-soon">كتبها جاهزة — دروسها تُجمع الآن</span>
             <span class="y-go">افتح السنة ←</span>
           </button>
           <button type="button" class="year-card" onclick="openYear('s3')">
             <span class="y-num">٣</span>
             <span class="y-name">الصف الثالث الثانوي</span>
             <span class="y-meta">علمي وأدبي • مع مادة الميراث</span>
-            <span class="badge-soon">تُفتح تباعًا</span>
+            <span class="badge-soon">كتبها جاهزة — دروسها تُجمع الآن</span>
             <span class="y-go">افتح السنة ←</span>
           </button>
         </div>
@@ -3152,6 +3152,7 @@
           fwSay(name ? 'رجعت يا ' + name + '! يلا نذاكر' : 'رجعت! يلا نذاكر', 3000);
         }, 450);
       }
+      renderIndex('g1');
       (function initFwBot(){
         var bot = fwBotEl(); if(!bot) return;
         fw.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
