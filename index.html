@@ -2185,9 +2185,19 @@
 
           <div class="stat-grid">
             <div class="stat"><div class="n">٦</div><div class="t">صفوف دراسية (إعدادي وثانوي)</div></div>
-            <div class="stat"><div class="n">٢١</div><div class="t">درسًا في الترم الأول — أولى إعدادي</div></div>
+            <div class="stat"><div class="n">٤٢</div><div class="t">درسًا في الترم الأول — أولى إعدادي</div></div>
             <div class="stat"><div class="n">٥٨</div><div class="t">نموذجًا استرشاديًا رسميًا ببنك الأسئلة</div></div>
             <div class="stat"><div class="n">٣٥</div><div class="t">كتابًا رسميًا بمكتبة المنصة</div></div>
+          </div>
+
+          <div class="owner-card" style="margin:0 0 18px;text-align:right">
+            <h3 style="margin:0 0 6px">إحصائيات البرنامج</h3>
+            <p style="margin:0 0 10px;color:var(--ink-soft)">إجمالي الزيارات منذ بدء العدّ (اليوم): <b id="gc-total" style="color:var(--emerald);font-size:1.25rem">…</b></p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn btn-gold btn-sm" href="https://ghaith-alazhar.goatcounter.com" target="_blank" rel="noopener">فتح لوحة التحليلات الكاملة</a>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="loadGcStats()">تحديث العدد</button>
+            </div>
+            <p style="margin:10px 0 0;color:var(--ink-soft);font-size:.85rem">في لوحة التحليلات: الزيارات باليوم، أكتر الشاشات والدروس فتحًا، ومصادر الزيارة (واتساب/فيسبوك/بحث) والدول — من غير أي تتبع شخصي للطلاب.</p>
           </div>
 
           <div class="admin-tabs" role="group" aria-label="أقسام لوحة التحكم">
@@ -2425,6 +2435,7 @@
           b.classList.toggle('active', b.getAttribute('data-nav') === id);
         });
         if(id === 'exam'){ startTimer(); } else { stopTimer(); }
+        if(window.goatcounter && goatcounter.count) goatcounter.count({path: '/' + id});
         window.scrollTo({top:0, behavior:'smooth'});
         if(window.fwBotEvent) fwBotEvent('screen');
         if(anchor){
@@ -2801,6 +2812,7 @@
         var l = (LESSONS[subject] || [])[idx];
         if(!l) return;
         window.LESSON_CTX = {subject: subject, grade: 'g1', idx: idx};
+        if(window.goatcounter && goatcounter.count) goatcounter.count({path: '/lesson/' + subject + '/' + (idx + 1)});
         var built = !!LESSON_BODIES[subject + '|' + idx];
         document.getElementById('lesson-pdf-btn').style.display = LESSON_PDF[subject + '|' + idx] ? '' : 'none';
         if(built) renderLessonBody(subject, idx);
@@ -3347,10 +3359,19 @@
       })();
 
       /* ===== دخول المالك ولوحة التحكم ===== */
+      function loadGcStats(){
+        var el = document.getElementById('gc-total');
+        if(!el) return;
+        fetch('https://ghaith-alazhar.goatcounter.com/counter/TOTAL.json')
+          .then(function(r){ return r.json(); })
+          .then(function(d){ el.textContent = (d && d.count != null) ? String(d.count) : '٠'; })
+          .catch(function(){ el.textContent = '—'; });
+      }
       function ownerLogin(e){
         e.preventDefault();
         document.getElementById('owner-login').style.display = 'none';
         document.getElementById('owner-admin').style.display = 'block';
+        loadGcStats();
         window.scrollTo({top:0, behavior:'smooth'});
         return false;
       }
@@ -3478,5 +3499,6 @@
       })();
     </script>
   <div id="soon-toast" role="status"></div>
+  <script data-goatcounter="https://ghaith-alazhar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
