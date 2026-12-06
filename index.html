@@ -866,6 +866,14 @@
         </div>
 
 
+        <div class="block" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+          <div>
+            <h3 style="margin:0 0 6px">السبورة التفاعلية والحصص المباشرة</h3>
+            <p style="margin:0;color:var(--ink-soft)">اشرح وارسم على السبورة، وادخل الحصة المباشرة على Google Meet من نفس المكان.</p>
+          </div>
+          <button type="button" class="btn btn-emerald" onclick="go('board')">افتح السبورة</button>
+        </div>
+
         <div class="sec-head" id="years-reg"><h2>اختر سنتك الدراسية</h2><span class="rule"></span></div>
 
         <span class="stage-label">المرحلة الإعدادية</span>
@@ -1966,6 +1974,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 4v11m0 0l-4-4m4 4l4-4"/><path d="M4 19h16"/></svg>
             تحميل الدرس PDF
           </button>
+          <button type="button" class="btn btn-ghost" onclick="go('board')">افتح السبورة</button>
         </div>
 
 <div id="lesson-full"></div>
@@ -1976,6 +1985,66 @@
           <p>وحتى يكتمل، تقدر تشاهد شرح الدرس المصوّر من مكتبة الدروس المفرّغة:</p>
           <a id="lp-watch" class="btn btn-emerald" href="#" target="_blank" rel="noopener" style="display:none">شاهد الشرح المصوّر</a>
           <button type="button" class="btn btn-emerald" onclick="go('library')">افتح مكتبة الدروس</button>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-board">
+        <p class="crumb">غيث الأزهر ← <b>السبورة التفاعلية</b></p>
+        <h2 class="page-title">السبورة التفاعلية والحصص المباشرة</h2>
+        <p class="page-lead">سبورة شرح كاملة: قلم وتحديد وأشكال ونصوص عربية وصفحات متعددة، بتتحفظ على جهازك وترجع تلاقيها — وفي الحصة شارك شاشتك من Google Meet عشان طلابك يشوفوا الشرح لحظة بلحظة.</p>
+        <div class="block" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+          <div>
+            <h3 style="margin:0 0 6px">الحصة المباشرة — Google Meet</h3>
+            <p style="margin:0;color:var(--ink-soft)">رابط ثابت لحصص غيث الأزهر: ادخل منه في معاد الحصة، وابعته لطلابك مرة واحدة ويفضل شغال معاهم.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-gold" onclick="joinMeet()">ادخل الحصة المباشرة</button>
+            <button type="button" class="btn btn-ghost" onclick="copyMeet()">انسخ رابط الحصة</button>
+          </div>
+        </div>
+        <div class="block" id="board-wrap" style="background:var(--card,#fff)">
+          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px">
+            <button type="button" class="bb-color" data-color="#12876A" style="background:#12876A;width:28px;height:28px;border-radius:50%;border:3px solid #12876A;cursor:pointer" aria-label="زمردي"></button>
+            <button type="button" class="bb-color" data-color="#C9A227" style="background:#C9A227;width:28px;height:28px;border-radius:50%;border:3px solid transparent;cursor:pointer" aria-label="ذهبي"></button>
+            <button type="button" class="bb-color" data-color="#1a1a1a" style="background:#1a1a1a;width:28px;height:28px;border-radius:50%;border:3px solid transparent;cursor:pointer" aria-label="أسود"></button>
+            <button type="button" class="bb-color" data-color="#B03A2E" style="background:#B03A2E;width:28px;height:28px;border-radius:50%;border:3px solid transparent;cursor:pointer" aria-label="أحمر"></button>
+            <button type="button" class="bb-color" data-color="#2456A6" style="background:#2456A6;width:28px;height:28px;border-radius:50%;border:3px solid transparent;cursor:pointer" aria-label="أزرق"></button>
+            <button type="button" class="bb-color" data-color="#7D3C98" style="background:#7D3C98;width:28px;height:28px;border-radius:50%;border:3px solid transparent;cursor:pointer" aria-label="بنفسجي"></button>
+            <input type="color" id="bb-custom" value="#12876A" title="لون مخصص" style="width:34px;height:30px;border:none;background:none;cursor:pointer;padding:0">
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px">
+            <button type="button" class="btn btn-emerald bb-tool" data-tool="pen" onclick="bbSetTool('pen')">قلم</button>
+            <button type="button" class="btn btn-ghost bb-tool" data-tool="marker" onclick="bbSetTool('marker')">قلم تحديد</button>
+            <button type="button" class="btn btn-ghost bb-tool" data-tool="line" onclick="bbSetTool('line')">خط</button>
+            <button type="button" class="btn btn-ghost bb-tool" data-tool="arrow" onclick="bbSetTool('arrow')">سهم</button>
+            <button type="button" class="btn btn-ghost bb-tool" data-tool="rect" onclick="bbSetTool('rect')">مستطيل</button>
+            <button type="button" class="btn btn-ghost bb-tool" data-tool="ellipse" onclick="bbSetTool('ellipse')">دائرة</button>
+            <button type="button" class="btn btn-ghost bb-tool" data-tool="text" onclick="bbSetTool('text')">نص</button>
+            <button type="button" class="btn btn-ghost bb-tool" data-tool="eraser" onclick="bbSetTool('eraser')">ممحاة</button>
+            <label style="display:flex;align-items:center;gap:6px">الحجم <input type="range" id="bb-size" min="2" max="24" value="6" style="width:90px"></label>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:10px">
+            <input type="text" id="bb-text" placeholder="اكتب النص هنا ثم دوس «نص» واضغط مكانًا على السبورة" style="flex:1;min-width:200px;padding:9px;border-radius:10px;border:1px solid var(--line,#ddd)">
+            <select id="bb-fontsize" style="padding:9px;border-radius:10px;border:1px solid var(--line,#ddd)">
+              <option value="30">نص صغير</option><option value="44" selected>نص متوسط</option><option value="64">نص كبير</option>
+            </select>
+            <select id="bb-bg" onchange="bbSetBg(this.value)" style="padding:9px;border-radius:10px;border:1px solid var(--line,#ddd)">
+              <option value="ruled" selected>خلفية مسطرة</option><option value="white">خلفية بيضاء</option><option value="grid">خلفية شبكة</option><option value="dots">خلفية منقطة</option><option value="dark">سبورة ليلية</option>
+            </select>
+            <button type="button" class="btn btn-ghost" onclick="bbUndo()">تراجع</button>
+            <button type="button" class="btn btn-ghost" onclick="bbRedo()">إعادة</button>
+            <button type="button" class="btn btn-ghost" onclick="bbFull()">ملء الشاشة</button>
+            <button type="button" class="btn btn-ghost" onclick="bbClear()">مسح الصفحة</button>
+            <button type="button" class="btn btn-emerald" onclick="bbSave()">حفظ صورة</button>
+          </div>
+          <canvas id="board-canvas" width="1000" height="620" style="width:100%;height:auto;border:2px solid var(--line,#ddd);border-radius:14px;touch-action:none;cursor:crosshair;display:block;background:#FDFBF5"></canvas>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px">
+            <span style="color:var(--ink-soft)">الصفحات:</span>
+            <span id="bb-pages" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+            <button type="button" class="btn btn-ghost" onclick="bbAddPage()">+ صفحة جديدة</button>
+            <button type="button" class="btn btn-ghost" onclick="bbDelPage()">حذف الصفحة</button>
+          </div>
+          <p style="color:var(--ink-soft);margin:10px 0 0">شرحك بيتحفظ تلقائيًا على جهازك — اقفل وارجع هتلاقيه. السبورة بتشتغل من غير إنترنت؛ الإنترنت للحصة والحفظ كصورة بس.</p>
         </div>
       </section>
 
@@ -2426,7 +2495,7 @@
 
     <script>
       /* ===== التنقّل بين الشاشات ===== */
-      var SCREENS = ['home','library','books','gbooks','index','year','lesson','exam','bot','owner'];
+      var SCREENS = ['home','library','books','gbooks','index','year','lesson','exam','bot','owner','board'];
       function go(id, anchor){
         SCREENS.forEach(function(s){
           document.getElementById('screen-' + s).classList.toggle('show', s === id);
@@ -2435,6 +2504,7 @@
           b.classList.toggle('active', b.getAttribute('data-nav') === id);
         });
         if(id === 'exam'){ startTimer(); } else { stopTimer(); }
+        if(id === 'board'){ initBoard(); }
         if(window.goatcounter && goatcounter.count) goatcounter.count({path: '/' + id});
         window.scrollTo({top:0, behavior:'smooth'});
         if(window.fwBotEvent) fwBotEvent('screen');
@@ -2446,6 +2516,84 @@
         }
         return false;
       }
+
+      /* ===== السبورة التفاعلية والحصص المباشرة ===== */
+      var MEET_LINK = 'https://meet.google.com/kvm-gmhd-oib';
+      function joinMeet(){ if(!MEET_LINK){ meetToast('رابط الحصة بيجهز دلوقتي'); return false; } window.open(MEET_LINK, '_blank', 'noopener'); return false; }
+      function copyMeet(){ if(!MEET_LINK){ meetToast('رابط الحصة بيجهز دلوقتي'); return false; }
+        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(MEET_LINK).then(function(){ meetToast('اتنسخ رابط الحصة — ابعته لطلابك'); }); } else { meetToast(MEET_LINK); } return false; }
+      function meetToast(msg){ var t = document.getElementById('soon-toast'); if(!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(window._soonT); window._soonT = setTimeout(function(){ t.classList.remove('show'); }, 2600); }
+      var bb = null;
+      function bbCtx(){ return document.getElementById('board-canvas').getContext('2d'); }
+      function bbPaintBG(ctx){
+        var cv = document.getElementById('board-canvas');
+        var dark = bb.bg === 'dark';
+        ctx.fillStyle = dark ? '#14403A' : '#FDFBF5'; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.lineWidth = 1;
+        if(bb.bg === 'ruled'){ ctx.strokeStyle = dark ? 'rgba(255,255,255,.16)' : 'rgba(18,135,106,.18)';
+          for(var y = 52; y < cv.height; y += 52){ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cv.width, y); ctx.stroke(); } }
+        if(bb.bg === 'grid'){ ctx.strokeStyle = dark ? 'rgba(255,255,255,.13)' : 'rgba(18,135,106,.14)';
+          for(var x = 0; x < cv.width; x += 34){ ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cv.height); ctx.stroke(); }
+          for(var y2 = 0; y2 < cv.height; y2 += 34){ ctx.beginPath(); ctx.moveTo(0, y2); ctx.lineTo(cv.width, y2); ctx.stroke(); } }
+        if(bb.bg === 'dots'){ ctx.fillStyle = dark ? 'rgba(255,255,255,.25)' : 'rgba(18,135,106,.30)';
+          for(var dx = 17; dx < cv.width; dx += 34) for(var dy = 17; dy < cv.height; dy += 34){ ctx.beginPath(); ctx.arc(dx, dy, 2, 0, 7); ctx.fill(); } }
+      }
+      function bbSnapshot(){ return document.getElementById('board-canvas').toDataURL('image/png'); }
+      function bbDraw(url, done){ var cv = document.getElementById('board-canvas'); var ctx = bbCtx(); var img = new Image();
+        img.onload = function(){ ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0); if(done) done(); }; img.src = url; }
+      function bbPersist(){ try { localStorage.setItem('ghaith-board-v1', JSON.stringify({ pages: bb.pages, cur: bb.cur, bg: bb.bg })); } catch(e){} }
+      function bbLoadPage(i){ var cv = document.getElementById('board-canvas'); bb.pages[bb.cur] = bbSnapshot(); bb.cur = i; bb.undo = []; bb.redo = [];
+        if(bb.pages[i]){ bbDraw(bb.pages[i]); } else { bbPaintBG(bbCtx()); }
+        bbRenderTabs(); bbPersist(); }
+      function bbRenderTabs(){ var host = document.getElementById('bb-pages'); if(!host) return; host.innerHTML = '';
+        bb.pages.forEach(function(p, i){ var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + (i === bb.cur ? 'btn-emerald' : 'btn-ghost'); b.textContent = 'صفحة ' + '١٢٣٤٥٦'[i]; b.onclick = function(){ bbLoadPage(i); }; host.appendChild(b); }); }
+      function initBoard(){
+        if(bb) return;
+        var cv = document.getElementById('board-canvas'); if(!cv || !cv.getContext) return;
+        bb = { color:'#12876A', tool:'pen', bg:'ruled', drawing:false, start:null, base:null, undo:[], redo:[], pages:[null], cur:0 };
+        try { var saved = JSON.parse(localStorage.getItem('ghaith-board-v1') || 'null');
+          if(saved && saved.pages && saved.pages.length){ bb.pages = saved.pages; bb.cur = Math.min(saved.cur || 0, bb.pages.length - 1); bb.bg = saved.bg || 'ruled'; var sel = document.getElementById('bb-bg'); if(sel) sel.value = bb.bg; } } catch(e){}
+        var ctx = bbCtx();
+        if(bb.pages[bb.cur]) bbDraw(bb.pages[bb.cur]); else bbPaintBG(ctx);
+        bbRenderTabs();
+        function pos(e){ var r = cv.getBoundingClientRect(); return { x:(e.clientX - r.left) * cv.width / r.width, y:(e.clientY - r.top) * cv.height / r.height }; }
+        function pushUndo(){ bb.undo.push(bbSnapshot()); if(bb.undo.length > 30) bb.undo.shift(); bb.redo = []; }
+        cv.addEventListener('pointerdown', function(e){ var p = pos(e);
+          if(bb.tool === 'text'){ var txt = document.getElementById('bb-text').value.trim(); if(!txt){ meetToast('اكتب النص الأول في خانة النص'); return; }
+            pushUndo(); var c = bbCtx(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = bb.color; c.font = 'bold ' + document.getElementById('bb-fontsize').value + 'px Amiri, serif'; c.direction = 'rtl'; c.textAlign = 'right'; c.fillText(txt, p.x, p.y); bb.pages[bb.cur] = bbSnapshot(); bbPersist(); return; }
+          bb.drawing = true; bb.start = p; pushUndo(); bb.base = bbSnapshot();
+          if(bb.tool === 'pen' || bb.tool === 'marker' || bb.tool === 'eraser'){ ctx.beginPath(); ctx.moveTo(p.x, p.y); }
+          if(cv.setPointerCapture) cv.setPointerCapture(e.pointerId); });
+        cv.addEventListener('pointermove', function(e){ if(!bb.drawing) return; var p = pos(e); var c = bbCtx();
+          c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = document.getElementById('bb-size').value;
+          if(bb.tool === 'pen'){ c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.strokeStyle = bb.color; c.lineTo(p.x, p.y); c.stroke(); }
+          else if(bb.tool === 'marker'){ c.globalCompositeOperation = 'source-over'; c.globalAlpha = 0.35; c.strokeStyle = bb.color; c.lineWidth = Math.max(14, document.getElementById('bb-size').value * 2); c.lineTo(p.x, p.y); c.stroke(); }
+          else if(bb.tool === 'eraser'){ c.globalCompositeOperation = 'destination-out'; c.globalAlpha = 1; c.lineWidth = Math.max(18, document.getElementById('bb-size').value * 2.5); c.lineTo(p.x, p.y); c.stroke(); }
+          else { var img = new Image(); img.onload = function(){ c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, cv.width, cv.height); c.drawImage(img, 0, 0);
+            c.strokeStyle = bb.color; c.lineWidth = document.getElementById('bb-size').value; c.beginPath();
+            if(bb.tool === 'line'){ c.moveTo(bb.start.x, bb.start.y); c.lineTo(p.x, p.y); }
+            else if(bb.tool === 'arrow'){ c.moveTo(bb.start.x, bb.start.y); c.lineTo(p.x, p.y);
+              var ang = Math.atan2(p.y - bb.start.y, p.x - bb.start.x); var hl = 18 + document.getElementById('bb-size').value;
+              c.moveTo(p.x, p.y); c.lineTo(p.x - hl * Math.cos(ang - 0.45), p.y - hl * Math.sin(ang - 0.45));
+              c.moveTo(p.x, p.y); c.lineTo(p.x - hl * Math.cos(ang + 0.45), p.y - hl * Math.sin(ang + 0.45)); }
+            else if(bb.tool === 'rect'){ c.strokeRect(bb.start.x, bb.start.y, p.x - bb.start.x, p.y - bb.start.y); }
+            else if(bb.tool === 'ellipse'){ c.ellipse((bb.start.x + p.x) / 2, (bb.start.y + p.y) / 2, Math.abs(p.x - bb.start.x) / 2, Math.abs(p.y - bb.start.y) / 2, 0, 0, 7); }
+            c.stroke(); }; img.src = bb.base; } });
+        cv.addEventListener('pointerup', function(){ if(!bb.drawing) return; bb.drawing = false; bb.pages[bb.cur] = bbSnapshot(); bbPersist(); });
+        document.querySelectorAll('.bb-color').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('.bb-color').forEach(function(x){ x.style.borderColor = 'transparent'; }); b.style.borderColor = b.getAttribute('data-color'); bb.color = b.getAttribute('data-color'); if(bb.tool === 'eraser') bbSetTool('pen'); }); });
+        document.getElementById('bb-custom').addEventListener('input', function(){ bb.color = this.value; if(bb.tool === 'eraser') bbSetTool('pen'); });
+      }
+      function bbSetTool(t){ if(!bb) return; bb.tool = t;
+        document.querySelectorAll('.bb-tool').forEach(function(b){ b.className = 'btn ' + (b.getAttribute('data-tool') === t ? 'btn-emerald' : 'btn-ghost') + ' bb-tool'; }); }
+      function bbSetBg(v){ if(!bb) return; var cv = document.getElementById('board-canvas'); var cur = bbSnapshot(); bb.bg = v;
+        bbDraw(cur, function(){ /* keep drawings, just note bg for new pages */ }); bbPersist(); meetToast('الخلفية دي هتتطبق على الصفحات الجديدة — الصفحة الحالية زي ما هي'); }
+      function bbUndo(){ if(!bb || !bb.undo.length) return; bb.redo.push(bbSnapshot()); var prev = bb.undo.pop(); bbDraw(prev, function(){ bb.pages[bb.cur] = bbSnapshot(); bbPersist(); }); }
+      function bbRedo(){ if(!bb || !bb.redo.length) return; bb.undo.push(bbSnapshot()); var nxt = bb.redo.pop(); bbDraw(nxt, function(){ bb.pages[bb.cur] = bbSnapshot(); bbPersist(); }); }
+      function bbAddPage(){ if(!bb) return; if(bb.pages.length >= 6){ meetToast('أقصى عدد ٦ صفحات'); return; } bb.pages[bb.cur] = bbSnapshot(); bb.pages.push(null); bbLoadPage(bb.pages.length - 1); }
+      function bbDelPage(){ if(!bb || bb.pages.length <= 1){ meetToast('لازم تفضل صفحة واحدة على الأقل'); return; } bb.pages.splice(bb.cur, 1); bb.cur = Math.max(0, bb.cur - 1); var target = bb.pages[bb.cur]; bb.undo = []; bb.redo = []; if(target) bbDraw(target); else bbPaintBG(bbCtx()); bbRenderTabs(); bbPersist(); }
+      function bbClear(){ if(!bb) return; bb.undo.push(bbSnapshot()); bb.redo = []; bbPaintBG(bbCtx()); bb.pages[bb.cur] = bbSnapshot(); bbPersist(); }
+      function bbFull(){ var w = document.getElementById('board-wrap'); if(!w) return false; if(document.fullscreenElement){ document.exitFullscreen(); } else if(w.requestFullscreen){ w.requestFullscreen(); } return false; }
+      function bbSave(){ var cv = document.getElementById('board-canvas'); if(!cv) return false; var a = document.createElement('a'); a.download = 'sabboura-ghaith-page' + (bb ? bb.cur + 1 : 1) + '.png'; a.href = cv.toDataURL('image/png'); a.click(); return false; }
 
       /* ===== مكتبة الدروس المفرّغة: التصفية حسب الصف ===== */
       function soonMsg(name){
