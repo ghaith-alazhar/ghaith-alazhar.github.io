@@ -2587,14 +2587,14 @@
             var sw = 300, sh = 190, sx = Math.min(p.x, cv.width - sw - 8), sy = Math.min(p.y, cv.height - sh - 8);
             c2.beginPath(); c2.roundRect(sx, sy, sw, sh, 12); c2.fill(); c2.stroke();
             var note = document.getElementById('bb-text').value.trim() || 'ملاحظة';
-            c2.fillStyle = '#1a1a1a'; c2.font = '30px Amiri, serif'; c2.direction = 'rtl'; c2.textAlign = 'right';
+            c2.fillStyle = '#1a1a1a'; c2.font = '800 27px Cairo, Amiri, sans-serif'; c2.direction = 'rtl'; c2.textAlign = 'right';
             var words = note.split(' '), line = '', ly = sy + 52;
             for(var wi = 0; wi < words.length; wi++){ var test = line ? line + ' ' + words[wi] : words[wi];
               if(c2.measureText(test).width > sw - 36 && line){ c2.fillText(line, sx + sw - 18, ly); ly += 42; line = words[wi]; if(ly > sy + sh - 16) break; } else line = test; }
             if(line && ly <= sy + sh - 16) c2.fillText(line, sx + sw - 18, ly);
             bb.pages[bb.cur] = bbSnapshot(); bbPersist(); return; }
           if(bb.tool === 'text'){ var txt = document.getElementById('bb-text').value.trim(); if(!txt){ meetToast('اكتب النص الأول في خانة النص'); return; }
-            pushUndo(); var c = bbCtx(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = bb.color; c.font = 'bold ' + document.getElementById('bb-fontsize').value + 'px Amiri, serif'; c.direction = 'rtl'; c.textAlign = 'right'; c.fillText(txt, p.x, p.y); bb.pages[bb.cur] = bbSnapshot(); bbPersist(); return; }
+            pushUndo(); var c = bbCtx(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = bb.color; c.font = '800 ' + document.getElementById('bb-fontsize').value + 'px Cairo, Amiri, sans-serif'; c.direction = 'rtl'; c.textAlign = 'right'; c.fillText(txt, p.x, p.y); bb.pages[bb.cur] = bbSnapshot(); bbPersist(); return; }
           bb.drawing = true; bb.start = p; pushUndo(); bb.base = bbSnapshot();
           if(bb.tool === 'pen' || bb.tool === 'marker' || bb.tool === 'eraser'){ ctx.beginPath(); ctx.moveTo(p.x, p.y); }
           if(cv.setPointerCapture) cv.setPointerCapture(e.pointerId); });
