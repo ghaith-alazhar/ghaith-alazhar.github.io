@@ -2003,7 +2003,7 @@
           </div>
         </div>
         <div class="block" id="board-wrap" style="background:var(--card,#fff)">
-          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px">
+          <div class="bb-tools-row" style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px">
             <button type="button" class="bb-color" data-color="#12876A" style="background:#12876A;width:28px;height:28px;border-radius:50%;border:3px solid #12876A;cursor:pointer" aria-label="زمردي"></button>
             <button type="button" class="bb-color" data-color="#C9A227" style="background:#C9A227;width:28px;height:28px;border-radius:50%;border:3px solid transparent;cursor:pointer" aria-label="ذهبي"></button>
             <button type="button" class="bb-color" data-color="#1a1a1a" style="background:#1a1a1a;width:28px;height:28px;border-radius:50%;border:3px solid transparent;cursor:pointer" aria-label="أسود"></button>
@@ -2012,7 +2012,7 @@
             <button type="button" class="bb-color" data-color="#7D3C98" style="background:#7D3C98;width:28px;height:28px;border-radius:50%;border:3px solid transparent;cursor:pointer" aria-label="بنفسجي"></button>
             <input type="color" id="bb-custom" value="#12876A" title="لون مخصص" style="width:34px;height:30px;border:none;background:none;cursor:pointer;padding:0">
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px">
+          <div class="bb-tools-row" style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px">
             <button type="button" class="btn btn-emerald bb-tool" data-tool="pen" onclick="bbSetTool('pen')">قلم</button>
             <button type="button" class="btn btn-ghost bb-tool" data-tool="marker" onclick="bbSetTool('marker')">قلم تحديد</button>
             <button type="button" class="btn btn-ghost bb-tool" data-tool="line" onclick="bbSetTool('line')">خط</button>
@@ -2023,7 +2023,7 @@
             <button type="button" class="btn btn-ghost bb-tool" data-tool="eraser" onclick="bbSetTool('eraser')">ممحاة</button>
             <label style="display:flex;align-items:center;gap:6px">الحجم <input type="range" id="bb-size" min="2" max="24" value="6" style="width:90px"></label>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:10px">
+          <div class="bb-tools-row" style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:10px">
             <input type="text" id="bb-text" placeholder="اكتب النص هنا ثم دوس «نص» واضغط مكانًا على السبورة" style="flex:1;min-width:200px;padding:9px;border-radius:10px;border:1px solid var(--line,#ddd)">
             <select id="bb-fontsize" style="padding:9px;border-radius:10px;border:1px solid var(--line,#ddd)">
               <option value="30">نص صغير</option><option value="44" selected>نص متوسط</option><option value="64">نص كبير</option>
@@ -2037,7 +2037,29 @@
             <button type="button" class="btn btn-ghost" onclick="bbClear()">مسح الصفحة</button>
             <button type="button" class="btn btn-emerald" onclick="bbSave()">حفظ صورة</button>
           </div>
-          <canvas id="board-canvas" width="1000" height="620" style="width:100%;height:auto;border:2px solid var(--line,#ddd);border-radius:14px;touch-action:none;cursor:crosshair;display:block;background:#FDFBF5"></canvas>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:10px">
+            <button type="button" class="btn btn-ghost bb-tool" data-tool="laser" onclick="bbSetTool('laser')">مؤشر ليزر</button>
+            <button type="button" class="btn btn-ghost bb-tool" data-tool="sticky" onclick="bbSetTool('sticky')">ملاحظة لاصقة</button>
+            <button type="button" class="btn btn-ghost" onclick="bbInsertClick()">إدراج صورة</button>
+            <input type="file" id="bb-file" accept="image/*" style="display:none" onchange="bbFileChanged(this)">
+            <label style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="bb-fill"> تعبئة الأشكال</label>
+            <label style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="bb-dash"> خط متقطع</label>
+            <span style="display:flex;align-items:center;gap:5px">العرض:
+              <button type="button" class="btn btn-ghost" onclick="bbZoom(0.25)">+</button>
+              <button type="button" class="btn btn-ghost" onclick="bbZoom(-0.25)">−</button>
+              <button type="button" class="btn btn-ghost" onclick="bbZoom(0)">الأصلي</button>
+            </span>
+            <span style="display:flex;align-items:center;gap:6px">مؤقّت الحصة <b id="bb-timer" style="font-variant-numeric:tabular-nums">٠٠:٠٠</b>
+              <button type="button" class="btn btn-ghost" id="bb-timer-btn" onclick="bbTimerToggle()">ابدأ</button>
+              <button type="button" class="btn btn-ghost" onclick="bbTimerReset()">تصفير</button>
+            </span>
+            <button type="button" class="btn btn-ghost" onclick="bbExportAll()">تصدير كل الصفحات</button>
+            <button type="button" class="btn btn-ghost" onclick="bbToggleTools()">إخفاء الأدوات</button>
+          </div>
+          <div id="bb-stage" style="position:relative;transform-origin:top center">
+            <canvas id="board-canvas" width="1000" height="620" style="width:100%;height:auto;border:2px solid var(--line,#ddd);border-radius:14px;touch-action:none;cursor:crosshair;display:block;background:#FDFBF5"></canvas>
+            <canvas id="board-overlay" width="1000" height="620" style="position:absolute;inset:0;width:100%;height:auto;pointer-events:none"></canvas>
+          </div>
           <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px">
             <span style="color:var(--ink-soft)">الصفحات:</span>
             <span id="bb-pages" style="display:flex;gap:6px;flex-wrap:wrap"></span>
@@ -2559,18 +2581,33 @@
         function pos(e){ var r = cv.getBoundingClientRect(); return { x:(e.clientX - r.left) * cv.width / r.width, y:(e.clientY - r.top) * cv.height / r.height }; }
         function pushUndo(){ bb.undo.push(bbSnapshot()); if(bb.undo.length > 30) bb.undo.shift(); bb.redo = []; }
         cv.addEventListener('pointerdown', function(e){ var p = pos(e);
+          if(bb.tool === 'laser'){ bb.laser = true; bb.laserPts = [{x:p.x, y:p.y, t:Date.now()}]; bbLaserLoop(); return; }
+          if(bb.tool === 'sticky'){ pushUndo(); var c2 = bbCtx(); c2.globalCompositeOperation = 'source-over'; c2.globalAlpha = 1; c2.setLineDash([]);
+            c2.fillStyle = '#F7D774'; c2.strokeStyle = '#C9A227'; c2.lineWidth = 3;
+            var sw = 300, sh = 190, sx = Math.min(p.x, cv.width - sw - 8), sy = Math.min(p.y, cv.height - sh - 8);
+            c2.beginPath(); c2.roundRect(sx, sy, sw, sh, 12); c2.fill(); c2.stroke();
+            var note = document.getElementById('bb-text').value.trim() || 'ملاحظة';
+            c2.fillStyle = '#1a1a1a'; c2.font = '30px Amiri, serif'; c2.direction = 'rtl'; c2.textAlign = 'right';
+            var words = note.split(' '), line = '', ly = sy + 52;
+            for(var wi = 0; wi < words.length; wi++){ var test = line ? line + ' ' + words[wi] : words[wi];
+              if(c2.measureText(test).width > sw - 36 && line){ c2.fillText(line, sx + sw - 18, ly); ly += 42; line = words[wi]; if(ly > sy + sh - 16) break; } else line = test; }
+            if(line && ly <= sy + sh - 16) c2.fillText(line, sx + sw - 18, ly);
+            bb.pages[bb.cur] = bbSnapshot(); bbPersist(); return; }
           if(bb.tool === 'text'){ var txt = document.getElementById('bb-text').value.trim(); if(!txt){ meetToast('اكتب النص الأول في خانة النص'); return; }
             pushUndo(); var c = bbCtx(); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = bb.color; c.font = 'bold ' + document.getElementById('bb-fontsize').value + 'px Amiri, serif'; c.direction = 'rtl'; c.textAlign = 'right'; c.fillText(txt, p.x, p.y); bb.pages[bb.cur] = bbSnapshot(); bbPersist(); return; }
           bb.drawing = true; bb.start = p; pushUndo(); bb.base = bbSnapshot();
           if(bb.tool === 'pen' || bb.tool === 'marker' || bb.tool === 'eraser'){ ctx.beginPath(); ctx.moveTo(p.x, p.y); }
           if(cv.setPointerCapture) cv.setPointerCapture(e.pointerId); });
-        cv.addEventListener('pointermove', function(e){ if(!bb.drawing) return; var p = pos(e); var c = bbCtx();
+        cv.addEventListener('pointermove', function(e){ if(bb.tool === 'laser'){ if(bb.laser){ bb.laserPts.push({x:pos(e).x, y:pos(e).y, t:Date.now()}); } return; }
+          if(!bb.drawing) return; var p = pos(e); var c = bbCtx();
           c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = document.getElementById('bb-size').value;
-          if(bb.tool === 'pen'){ c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.strokeStyle = bb.color; c.lineTo(p.x, p.y); c.stroke(); }
+          if(bb.tool === 'pen'){ c.setLineDash(document.getElementById('bb-dash').checked ? [16, 11] : []); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.strokeStyle = bb.color; c.lineTo(p.x, p.y); c.stroke(); }
           else if(bb.tool === 'marker'){ c.globalCompositeOperation = 'source-over'; c.globalAlpha = 0.35; c.strokeStyle = bb.color; c.lineWidth = Math.max(14, document.getElementById('bb-size').value * 2); c.lineTo(p.x, p.y); c.stroke(); }
           else if(bb.tool === 'eraser'){ c.globalCompositeOperation = 'destination-out'; c.globalAlpha = 1; c.lineWidth = Math.max(18, document.getElementById('bb-size').value * 2.5); c.lineTo(p.x, p.y); c.stroke(); }
           else { var img = new Image(); img.onload = function(){ c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, cv.width, cv.height); c.drawImage(img, 0, 0);
-            c.strokeStyle = bb.color; c.lineWidth = document.getElementById('bb-size').value; c.beginPath();
+            c.strokeStyle = bb.color; c.lineWidth = document.getElementById('bb-size').value;
+            c.setLineDash(document.getElementById('bb-dash').checked ? [16, 11] : []);
+            c.beginPath();
             if(bb.tool === 'line'){ c.moveTo(bb.start.x, bb.start.y); c.lineTo(p.x, p.y); }
             else if(bb.tool === 'arrow'){ c.moveTo(bb.start.x, bb.start.y); c.lineTo(p.x, p.y);
               var ang = Math.atan2(p.y - bb.start.y, p.x - bb.start.x); var hl = 18 + document.getElementById('bb-size').value;
@@ -2578,8 +2615,9 @@
               c.moveTo(p.x, p.y); c.lineTo(p.x - hl * Math.cos(ang + 0.45), p.y - hl * Math.sin(ang + 0.45)); }
             else if(bb.tool === 'rect'){ c.strokeRect(bb.start.x, bb.start.y, p.x - bb.start.x, p.y - bb.start.y); }
             else if(bb.tool === 'ellipse'){ c.ellipse((bb.start.x + p.x) / 2, (bb.start.y + p.y) / 2, Math.abs(p.x - bb.start.x) / 2, Math.abs(p.y - bb.start.y) / 2, 0, 0, 7); }
-            c.stroke(); }; img.src = bb.base; } });
-        cv.addEventListener('pointerup', function(){ if(!bb.drawing) return; bb.drawing = false; bb.pages[bb.cur] = bbSnapshot(); bbPersist(); });
+            if(document.getElementById('bb-fill').checked && (bb.tool === 'rect' || bb.tool === 'ellipse')){ c.fillStyle = bb.color; c.globalAlpha = 0.22; c.fill(); c.globalAlpha = 1; }
+            c.stroke(); c.setLineDash([]); }; img.src = bb.base; } });
+        cv.addEventListener('pointerup', function(){ bb.laser = false; if(!bb.drawing) return; bb.drawing = false; bb.pages[bb.cur] = bbSnapshot(); bbPersist(); });
         document.querySelectorAll('.bb-color').forEach(function(b){ b.addEventListener('click', function(){ document.querySelectorAll('.bb-color').forEach(function(x){ x.style.borderColor = 'transparent'; }); b.style.borderColor = b.getAttribute('data-color'); bb.color = b.getAttribute('data-color'); if(bb.tool === 'eraser') bbSetTool('pen'); }); });
         document.getElementById('bb-custom').addEventListener('input', function(){ bb.color = this.value; if(bb.tool === 'eraser') bbSetTool('pen'); });
       }
@@ -2593,6 +2631,49 @@
       function bbDelPage(){ if(!bb || bb.pages.length <= 1){ meetToast('لازم تفضل صفحة واحدة على الأقل'); return; } bb.pages.splice(bb.cur, 1); bb.cur = Math.max(0, bb.cur - 1); var target = bb.pages[bb.cur]; bb.undo = []; bb.redo = []; if(target) bbDraw(target); else bbPaintBG(bbCtx()); bbRenderTabs(); bbPersist(); }
       function bbClear(){ if(!bb) return; bb.undo.push(bbSnapshot()); bb.redo = []; bbPaintBG(bbCtx()); bb.pages[bb.cur] = bbSnapshot(); bbPersist(); }
       function bbFull(){ var w = document.getElementById('board-wrap'); if(!w) return false; if(document.fullscreenElement){ document.exitFullscreen(); } else if(w.requestFullscreen){ w.requestFullscreen(); } return false; }
+      function bbLaserLoop(){
+        var ov = document.getElementById('board-overlay'); if(!ov) return; var c = ov.getContext('2d');
+        var now = Date.now(); c.clearRect(0, 0, ov.width, ov.height);
+        bb.laserPts = (bb.laserPts || []).filter(function(pt){ return now - pt.t < 900; });
+        bb.laserPts.forEach(function(pt){ var a = 1 - (now - pt.t) / 900;
+          c.beginPath(); c.fillStyle = 'rgba(255,60,60,' + (0.85 * a) + ')'; c.shadowColor = 'rgba(255,60,60,.9)'; c.shadowBlur = 18;
+          c.arc(pt.x, pt.y, 11, 0, 7); c.fill(); c.shadowBlur = 0; });
+        if(bb.laser || bb.laserPts.length) requestAnimationFrame(bbLaserLoop); else c.clearRect(0, 0, ov.width, ov.height);
+      }
+      function bbInsertClick(){ var f = document.getElementById('bb-file'); if(f) f.click(); return false; }
+      function bbFileChanged(inp){
+        if(!inp.files || !inp.files[0]) return;
+        var reader = new FileReader();
+        reader.onload = function(){ var img = new Image();
+          img.onload = function(){ var cv = document.getElementById('board-canvas'); var c = bbCtx();
+            bb.undo.push(bbSnapshot()); if(bb.undo.length > 30) bb.undo.shift(); bb.redo = [];
+            var maxW = cv.width * 0.62, maxH = cv.height * 0.62, sc = Math.min(maxW / img.width, maxH / img.height, 1);
+            var w = img.width * sc, h = img.height * sc;
+            c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.setLineDash([]);
+            c.drawImage(img, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+            bb.pages[bb.cur] = bbSnapshot(); bbPersist(); meetToast('اتحطت الصورة على السبورة'); };
+          img.src = reader.result; };
+        reader.readAsDataURL(inp.files[0]); inp.value = '';
+      }
+      function bbZoom(delta){ var st = document.getElementById('bb-stage'); if(!st) return false;
+        bb.zoom = delta === 0 ? 1 : Math.min(2, Math.max(0.5, (bb.zoom || 1) + delta));
+        st.style.transform = 'scale(' + bb.zoom + ')'; st.style.marginBottom = ((bb.zoom - 1) * 640) + 'px'; return false; }
+      function bbTimerFmt(s){ var ar = String(s).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); return ar; }
+      function bbTimerRender(){ var el = document.getElementById('bb-timer'); if(!el) return;
+        var s = Math.floor((bb.timerMs || 0) / 1000); var mm = String(Math.floor(s / 60)).padStart(2, '0'); var ss = String(s % 60).padStart(2, '0');
+        el.textContent = bbTimerFmt(mm) + ':' + bbTimerFmt(ss); }
+      function bbTimerToggle(){ var btn = document.getElementById('bb-timer-btn');
+        if(bb.timerOn){ bb.timerOn = false; clearInterval(bb.timerInt); bb.timerMs += Date.now() - bb.timerStart; if(btn) btn.textContent = 'ابدأ'; }
+        else { bb.timerOn = true; bb.timerStart = Date.now(); bb.timerInt = setInterval(bbTimerRender, 500); if(btn) btn.textContent = 'إيقاف'; }
+        bbTimerRender(); return false; }
+      function bbTimerReset(){ bb.timerMs = 0; if(bb.timerOn){ bb.timerStart = Date.now(); } bbTimerRender(); return false; }
+      function bbToggleTools(){ var rows = document.querySelectorAll('.bb-tools-row'); var hide = !bb.toolsHidden; bb.toolsHidden = hide;
+        rows.forEach(function(r){ r.style.display = hide ? 'none' : ''; });
+        meetToast(hide ? 'اتخفت الأدوات — دوس «إخفاء الأدوات» تاني لإظهارها' : 'الأدوات ظهرت'); return false; }
+      function bbExportAll(){ if(!bb) return false;
+        bb.pages[bb.cur] = bbSnapshot();
+        bb.pages.forEach(function(p, i){ if(!p) return; var a = document.createElement('a'); a.download = 'sabboura-ghaith-page' + (i + 1) + '.png'; a.href = p; a.click(); });
+        meetToast('بيتم تصدير الصفحات صورًا'); return false; }
       function bbSave(){ var cv = document.getElementById('board-canvas'); if(!cv) return false; var a = document.createElement('a'); a.download = 'sabboura-ghaith-page' + (bb ? bb.cur + 1 : 1) + '.png'; a.href = cv.toDataURL('image/png'); a.click(); return false; }
 
       /* ===== مكتبة الدروس المفرّغة: التصفية حسب الصف ===== */
