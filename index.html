@@ -3871,6 +3871,7 @@
       }
       function ownerLogin(e){
         e.preventDefault();
+        try { localStorage.setItem('ghaith-owner-exclude', '1'); } catch (err) {}
         document.getElementById('owner-login').style.display = 'none';
         document.getElementById('owner-admin').style.display = 'block';
         loadGcStats();
@@ -4001,6 +4002,34 @@
       })();
     </script>
   <div id="soon-toast" role="status"></div>
-  <script data-goatcounter="https://ghaith-alazhar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+    /* استبعاد زيارات المالك من العدّاد: فتح المنصة مرة واحدة بـ ?owner=1 على الجهاز
+       يحفظ علمًا محليًا يمنع إرسال عدّ GoatCounter من هذا الجهاز بعدها.
+       ?owner=0 يلغي الاستبعاد. الزوار العاديون يُعدّون كالمعتاد. */
+    (function(){
+      var KEY = 'ghaith-owner-exclude';
+      try {
+        var p = new URLSearchParams(location.search).get('owner');
+        if (p === '1') localStorage.setItem(KEY, '1');
+        else if (p === '0') localStorage.removeItem(KEY);
+        if (localStorage.getItem(KEY) === '1') {
+          window.GHAITH_OWNER_EXCLUDED = true;
+          if (p === '1') {
+            var note = document.createElement('div');
+            note.textContent = 'تم تفعيل استبعاد زيارات هذا الجهاز من عدّاد المنصة.';
+            note.style.cssText = 'position:fixed;inset-inline:16px;bottom:88px;z-index:9999;background:#083F31;color:#F7F3EA;padding:12px 16px;border-radius:12px;text-align:center;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25)';
+            document.body.appendChild(note);
+            setTimeout(function(){ note.remove(); }, 6000);
+          }
+          return;
+        }
+      } catch (e) { /* عند تعذر التخزين المحلي يُعدّ الزائر كالمعتاد */ }
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = '//gc.zgo.at/count.js';
+      s.setAttribute('data-goatcounter', 'https://ghaith-alazhar.goatcounter.com/count');
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>
